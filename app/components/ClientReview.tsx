@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 
 // Guest photo slideshow for a single review card
 const CardPhotoSlideshow = ({
@@ -83,7 +83,6 @@ const ClientReview = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoPlay, setIsAutoPlay] = useState(true)
   const [photoIndices, setPhotoIndices] = useState<Record<number, number>>({})
-  const scrollContainerRef = useRef<HTMLDivElement>(null)
 
   // Random guest placeholder images (picsum.photos – replace with real guest photos later)
   const guestPhoto = (reviewId: number, photoIndex: number) =>

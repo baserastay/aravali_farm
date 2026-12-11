@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import PropertyDetails from '@/app/components/PropertyDetails'
 import Footer from '@/app/components/Footer'
-import ScrollToTopButton from '@/app/components/ScrollToTopButton'
 import { properties } from '@/app/data/properties'
 
 type Props = { params: { id: string } }
@@ -29,7 +28,6 @@ export default function PropertyPage({ params }: Props) {
         <PropertyDetails propertyId={params.id} />
       </div>
       <Footer />
-      <ScrollToTopButton />
     </main>
   )
 }

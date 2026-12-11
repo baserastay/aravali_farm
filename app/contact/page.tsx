@@ -784,7 +784,7 @@ export default function ContactPage() {
               }}>
                 Check-in Date *
               </label>
-              <div style={{
+              <div className="date-field" style={{
                 position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
@@ -868,7 +868,7 @@ export default function ContactPage() {
               }}>
                 Check-out Date *
               </label>
-              <div style={{
+              <div className="date-field" style={{
                 position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
@@ -1941,6 +1941,19 @@ export default function ContactPage() {
           position: relative;
         }
 
+        .booking-search-form .date-field {
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+        }
+
+        .booking-search-form .date-field input[type="date"] {
+          -webkit-appearance: none;
+          appearance: none;
+          min-width: 0;
+          min-height: 2rem;
+        }
+
         .booking-search-form input[type="date"]::-webkit-calendar-picker-indicator {
           opacity: 0;
           position: absolute;
@@ -2007,8 +2020,8 @@ export default function ContactPage() {
         
         @media (max-width: 768px) {
           .contact-hero-section {
-            padding: clamp(2rem, 5vw, 4rem) 0 !important;
-            min-height: clamp(200px, 28vh, 280px) !important;
+            padding: 130px 0 70px !important;
+            min-height: 0 !important;
           }
           
           .contact-hero-container {
@@ -2151,8 +2164,8 @@ export default function ContactPage() {
         
         @media (max-width: 480px) {
           .contact-hero-section {
-            padding: clamp(1.5rem, 4vw, 3rem) 0 !important;
-            min-height: clamp(180px, 25vh, 250px) !important;
+            padding: 125px 0 65px !important;
+            min-height: 0 !important;
           }
           
           .contact-hero-container {
@@ -2288,8 +2301,8 @@ export default function ContactPage() {
         
         @media (max-width: 360px) {
           .contact-hero-section {
-            padding: clamp(1.25rem, 3vw, 2.5rem) 0 !important;
-            min-height: clamp(160px, 22vh, 220px) !important;
+            padding: 125px 0 65px !important;
+            min-height: 0 !important;
           }
           
           .contact-hero-container {

@@ -1,36 +1,4 @@
-.nav-button {
-  position: relative;
-  padding: 0.75rem 1.5rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  transition: all 0.3s ease;
-  border-radius: 0;
-  background: transparent;
-  color: var(--color-text-muted);
-}
-.nav-button:hover {
-  color: var(--color-text);
-  transform: translateY(-1px);
-}
-.nav-link {
-  font-family: var(--font-body);
-  font-weight: 500 !important;
-}
-.nav-button::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: var(--color-accent);
-  transition: all 0.3s ease;
-  transform: translateX(-50%);
-}
 
-.nav-button:hover::after {
-  width: 80%;
-}
 
 /* Desktop vs mobile nav visibility */
 .nav-desktop-only {

@@ -19,21 +19,6 @@ interface PropertyDetailsProps {
 // inline form messages (same look as the contact page's field errors)
 const errorText: React.CSSProperties = { color: '#dc2626', fontSize: '0.875rem', marginTop: '0.5rem', fontFamily: 'var(--font-body)' }
 
-interface Property {
-  id: string
-  title: string
-  location: string
-  price: string
-  bedrooms: number
-  bathrooms: number
-  images: string[]
-  description: string
-  amenities: string[]
-  faqs: Array<{
-    question: string
-    answer: string
-  }>
-}
 
 // FAQ Item Component
 function FAQItem({ question, answer }: { question: string; answer: string }) {
@@ -401,7 +386,6 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [gridCurrentIndex, setGridCurrentIndex] = useState(0)
   const [showSuccessModal, setShowSuccessModal] = useState(false)
   const [inquiryForm, setInquiryForm] = useState({
     selectedProperty: '',
@@ -560,18 +544,6 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
     setSelectedImage((property?.images ?? [])[prevIndex])
   }
 
-  const nextGridImage = () => {
-    const maxIndex = Math.max(0, (property?.images ?? []).length - 4)
-    setGridCurrentIndex(prev => Math.min(prev + 1, maxIndex))
-  }
-
-  const prevGridImage = () => {
-    setGridCurrentIndex(prev => Math.max(prev - 1, 0))
-  }
-
-  const getGridImages = () => {
-    return (property?.images ?? []).slice(gridCurrentIndex, gridCurrentIndex + 4)
-  }
 
   if (!property) {
     const box: React.CSSProperties = { maxWidth: '520px', margin: '0 auto', padding: '4rem 1.25rem', textAlign: 'center', fontFamily: 'var(--font-body)', color: 'var(--color-text)' }
@@ -609,7 +581,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
   }
 
   return (
-    <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 0.5rem', paddingTop: '0' }}>
+    <div className="property-page" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 0.5rem', paddingTop: '0' }}>
       {/* Farm House details screen Header */}
 
       {/* <div style={{
@@ -1848,6 +1820,10 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
         }
         
         @media (max-width: 768px) {
+          .property-page {
+            padding: 0 1rem !important;
+          }
+
           .property-layout {
             grid-template-columns: 1fr !important;
             gap: 2rem !important;

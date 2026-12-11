@@ -16,6 +16,13 @@ const Footer = () => {
             padding: 2rem 1rem !important;
             text-align: center !important;
           }
+          .footer-brand {
+            margin: 0 auto;
+            align-items: center;
+          }
+          .footer-bottom {
+            padding-bottom: 5.5rem !important;
+          }
           .footer-links,
           .footer-actions {
             align-items: center !important;
@@ -44,7 +51,7 @@ const Footer = () => {
           }}
         >
           {/* Brand */}
- <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: 'fit-content' }}>
+ <div className="footer-brand" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: 'fit-content' }}>
   <h2
     style={{
       fontSize: '2.35rem',
@@ -180,6 +187,7 @@ const Footer = () => {
 
         {/* Bottom */}
         <div
+          className="footer-bottom"
           style={{
             borderTop: '1px solid rgba(0,0,0,0.06)',
             padding: '1rem 1.5rem',

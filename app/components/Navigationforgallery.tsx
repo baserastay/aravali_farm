@@ -16,16 +16,6 @@ const Navigationforgallery = ({}: NavigationProps) => {
     { name: 'Call us - +91 7903962473', href: '/contact' },
     ]
 
-  const navLinkStyle = (): React.CSSProperties => ({
-    fontSize: '0.875rem',
-    fontFamily: 'var(--font-body)',
-    fontWeight: '500',
-    color: 'white',
-    textDecoration: 'none',
-    padding: '0.5rem 0',
-    transition: 'all 0.3s ease',
-  })
-
   return (
     <nav
       style={{
