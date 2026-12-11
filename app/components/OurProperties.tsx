@@ -153,7 +153,7 @@ export default function OurProperties() {
               color: 'var(--color-text)',
               marginBottom: '0.5rem',
               letterSpacing: '0.15em',
-              fontFamily: "'Dancing Script', cursive",
+              fontFamily: 'var(--font-heading)',
               fontWeight: 300,
             }}>
               Our Properties
@@ -271,7 +271,7 @@ export default function OurProperties() {
                 color: 'var(--color-text)',
                 marginBottom: '1.25rem',
                 textAlign: 'center',
-                fontFamily: '"Poppins", cursive',
+                fontFamily: 'var(--font-body)',
                 fontWeight: 600,
                 letterSpacing: '0.02em',
               }}>
@@ -410,7 +410,7 @@ export default function OurProperties() {
                 color: 'var(--color-text)',
                 marginBottom: '1.25rem',
                 textAlign: 'center',
-                fontFamily: '"Poppins", cursive',
+                fontFamily: 'var(--font-body)',
                 fontWeight: 600,
                 letterSpacing: '0.02em',
               }}>
@@ -681,7 +681,7 @@ export default function OurProperties() {
             borderRadius: '30px',
             color: 'white',
             fontSize: '1.1rem',
-            fontFamily: '"Poppins", sans-serif',
+            fontFamily: 'var(--font-body)',
             fontWeight: '500',
             zIndex: 10001
           }}>
@@ -736,10 +736,10 @@ export default function OurProperties() {
             max-width: 180px;
             min-height: 48px;
             padding: 0.75rem 1rem;
-            border: 2px solid var(--color-accent, #8b7355);
+            border: 2px solid var(--color-accent, var(--color-accent));
             background: var(--color-cream);
             color: var(--color-text);
-            font-family: "Poppins", sans-serif;
+            font-family: var(--font-body);
             font-size: 0.9rem;
             font-weight: 600;
             border-radius: 999px;
@@ -751,7 +751,7 @@ export default function OurProperties() {
             transform: scale(0.98);
           }
           .property-tab.active {
-            background: var(--color-accent, #8b7355);
+            background: var(--color-accent, var(--color-accent));
             color: #fff;
           }
 

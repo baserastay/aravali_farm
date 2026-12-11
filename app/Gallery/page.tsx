@@ -7,7 +7,7 @@ export default function GalleryPage() {
   return (
     <div style={{ 
       minHeight: '100vh', 
-      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+      fontFamily: 'var(--font-body)'
     }}>
       {/* Hero Section with Background Image */}
       <div style={{

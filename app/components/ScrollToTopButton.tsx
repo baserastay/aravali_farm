@@ -75,7 +75,7 @@ export default function WhatsAppButton() {
         style={{
           ...floatStyle,
           right: '24px',
-          backgroundColor: '#25D366',
+          backgroundColor: 'var(--color-whatsapp)',
           boxShadow: '0 4px 12px rgba(37, 211, 102, 0.4)',
         }}
         onMouseOver={(e) => {

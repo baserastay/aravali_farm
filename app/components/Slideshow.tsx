@@ -82,7 +82,7 @@ const Slideshow = () => {
         fontSize: 'clamp(4rem, 7.5vw, 10rem)',
         
         // This is where the unique font is applied
-        // fontFamily: "'Fraunces', serif", // important 
+        // fontFamily: 'var(--font-heading)', // important 
         
         // Reducing letter-spacing to make the unique curves of the font stand out more
         letterSpacing: '0.05em', 
@@ -108,7 +108,7 @@ const Slideshow = () => {
       <p style={{
         color: 'white',
         fontSize: 'clamp(1rem, 4vw, 1.25rem)',
-            fontFamily: "'Poppins', sans-serif",
+            fontFamily: 'var(--font-body)',
         letterSpacing: '0.2em',
         fontWeight: '200'
       }}>
@@ -129,7 +129,7 @@ const Slideshow = () => {
     fontSize: '1.125rem',
     fontWeight: '500',
     letterSpacing: '0.1em',
-    fontFamily: '"Poppins", "Helvetica Neue", Arial, sans-serif',
+    fontFamily: 'var(--font-body)',
     border: '2px solid rgba(255, 255, 255, 0.95)',
     cursor: 'pointer',
     transition: 'all 0.3s ease',
@@ -185,9 +185,9 @@ const Slideshow = () => {
           marginBottom: '0.5rem',
           textAlign: 'center',
           letterSpacing: '0.8px',
-          fontFamily:  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+          fontFamily: 'var(--font-body)',
           fontWeight: '200',
-    //   fontFamily: '"Poppins", "Helvetica Neue", Arial, sans-serif',
+    //   fontFamily: 'var(--font-body)',
     // fontWeight: '10',
         }}>
           Scroll Down to explore

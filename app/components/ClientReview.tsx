@@ -26,7 +26,7 @@ const CardPhotoSlideshow = ({
       borderRadius: '16px',
       overflow: 'hidden',
       marginBottom: '1rem',
-      background: '#f8fafc',
+      background: 'var(--color-cream-warm)',
       position: 'relative',
     }}>
       <div style={{ ...size, position: 'relative', overflow: 'hidden' }}>
@@ -68,7 +68,7 @@ const CardPhotoSlideshow = ({
               height: 8,
               borderRadius: 4,
               border: 'none',
-              background: i === index ? '#64748b' : '#cbd5e1',
+              background: i === index ? 'var(--color-text-muted)' : 'var(--color-border)',
               cursor: 'pointer',
               transition: 'all 0.25s ease',
             }}
@@ -268,7 +268,7 @@ const ClientReview = () => {
       aria-label="Customer reviews and testimonials for Aravali Farm"
       style={{
         padding: '5rem 0',
-        background: '#f5f1eb',
+        background: 'var(--color-cream-warm)',
         position: 'relative',
         overflow: 'hidden'
       }}
@@ -296,7 +296,7 @@ const ClientReview = () => {
     width: '100%',
     textAlign: 'center',
     padding: 'clamp(2.5rem, 6vw, 4rem) 1.25rem',
-    backgroundColor: '#f5f1eb',
+    backgroundColor: 'var(--color-cream-warm)',
   }}
 >
   <h2
@@ -304,12 +304,12 @@ const ClientReview = () => {
     style={{
       fontSize: 'clamp(2.2rem, 5vw, 3.2rem)',
       fontWeight: 800,
-      background: 'linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 50%, #1a1a1a 100%)',
+      background: 'linear-gradient(135deg, var(--color-text) 0%, var(--color-text) 50%, var(--color-text) 100%)',
       WebkitBackgroundClip: 'text',
       WebkitTextFillColor: 'transparent',
       backgroundClip: 'text',
       marginBottom: '1.5rem',
-      fontFamily: '"Montserrat", "Arial", sans-serif',
+      fontFamily: 'var(--font-heading)',
       letterSpacing: '0.08em',
       textTransform: 'uppercase',
       position: 'relative',
@@ -338,7 +338,7 @@ const ClientReview = () => {
       maxWidth: '1100px',
       margin: '0 auto',
       lineHeight: 1.8,
-      fontFamily: '"Poppins", "Helvetica Neue", Arial, sans-serif',
+      fontFamily: 'var(--font-body)',
       fontWeight: 400,
       letterSpacing: '0.03em',
       fontStyle: 'normal',
@@ -377,8 +377,8 @@ const ClientReview = () => {
               top: '50%',
               transform: 'translateY(-50%)',
               background: 'white',
-              color: '#1a1a1a',
-              border: '2px solid #e2e8f0',
+              color: 'var(--color-text)',
+              border: '2px solid var(--color-border)',
               borderRadius: '50%',
               width: '56px',
               height: '56px',
@@ -409,8 +409,8 @@ const ClientReview = () => {
               top: '50%',
               transform: 'translateY(-50%)',
               background: 'white',
-              color: '#1a1a1a',
-              border: '2px solid #e2e8f0',
+              color: 'var(--color-text)',
+              border: '2px solid var(--color-border)',
               borderRadius: '50%',
               width: '56px',
               height: '56px',
@@ -515,7 +515,7 @@ const ClientReview = () => {
                       overflow: 'hidden',
                       margin: '0 auto',
                       background: 'white',
-                      border: isCenter ? '3px solid #f1f5f9' : '2px solid #f1f5f9',
+                      border: isCenter ? '3px solid var(--color-cream-warm)' : '2px solid var(--color-cream-warm)',
                       transition: 'all 0.5s ease',
                       boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
                       display: 'flex',
@@ -560,10 +560,10 @@ const ClientReview = () => {
                       className="review-text"
                       style={{
                         fontSize: isCenter ? '1.05rem' : '0.9rem',
-                        color: '#475569',
+                        color: 'var(--color-text-muted)',
                         lineHeight: '1.75',
                         marginBottom: '1.75rem',
-                        fontFamily: '"Poppins", "Helvetica Neue", Arial, sans-serif',
+                        fontFamily: 'var(--font-body)',
                         fontStyle: 'normal',
                         transition: 'all 0.5s ease',
                         display: '-webkit-box',
@@ -581,7 +581,7 @@ const ClientReview = () => {
 
                     {/* Reviewer Name */} 
                     <footer className="review-footer" style={{
-                      borderTop: '1px solid #f1f5f9',
+                      borderTop: '1px solid var(--color-cream-warm)',
                       paddingTop: '1.25rem',
                       marginTop: 'auto'
                     }}>
@@ -592,10 +592,10 @@ const ClientReview = () => {
                         className="review-author"
                         style={{
                           fontSize: isCenter ? '1.1rem' : '0.95rem',
-                          color: '#1e293b',
+                          color: 'var(--color-text)',
                           fontWeight: '600',
                           margin: 0,
-                          fontFamily: '"Poppins", "Helvetica Neue", Arial, sans-serif',
+                          fontFamily: 'var(--font-body)',
                           transition: 'all 0.5s ease',
                           letterSpacing: '0.01em'
                         }}
@@ -606,11 +606,11 @@ const ClientReview = () => {
                         className="review-source"
                         style={{
                           fontSize: isCenter ? '0.65rem' : '0.55rem',
-                          color: '#94a3b8',
+                          color: 'var(--color-text-soft)',
                           margin: '0.5rem 0 0',
                           fontWeight: '200',
                           transition: 'all 0.5s ease',
-                          fontFamily: '"Poppins", "Helvetica Neue", Arial, sans-serif',
+                          fontFamily: 'var(--font-body)',
                         }}
                         aria-label={`Review from ${review.source}`}
                       >
@@ -649,8 +649,8 @@ const ClientReview = () => {
                   borderRadius: '5px',
                   border: 'none',
                   background: currentIndex === index 
-                    ? '#64748b' 
-                    : '#cbd5e1',
+                    ? 'var(--color-text-muted)' 
+                    : 'var(--color-border)',
                   cursor: 'pointer',
                   transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                   boxShadow: currentIndex === index 
@@ -659,13 +659,13 @@ const ClientReview = () => {
                 }}
                 onMouseOver={(e) => {
                   if (currentIndex !== index) {
-                    e.currentTarget.style.background = '#1a5bb6'
+                    e.currentTarget.style.background = 'var(--color-sage)'
                     e.currentTarget.style.width = '16px'
                   }
                 }}
                 onMouseOut={(e) => {
                   if (currentIndex !== index) {
-                    e.currentTarget.style.background = '#cbd5e1'
+                    e.currentTarget.style.background = 'var(--color-border)'
                     e.currentTarget.style.width = '10px'
                   }
                 }}

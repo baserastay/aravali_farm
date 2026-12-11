@@ -26,7 +26,7 @@ const ContactForm = () => {
     try {
       // Prepare form data for web3forms
       const formDataToSend = new FormData()
-      formDataToSend.append('access_key', '505625ac-de77-4afc-8da0-3ebf5c632d45')
+      formDataToSend.append('access_key', process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? '')
       formDataToSend.append('name', formData.name)
       formDataToSend.append('email', formData.email)
       formDataToSend.append('phone', formData.phone)

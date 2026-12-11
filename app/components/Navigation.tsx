@@ -31,7 +31,7 @@ const Navigation = ({}: NavigationProps) => {
 
   const navLinkStyle = (isScrolled: boolean): React.CSSProperties => ({
     fontSize: '0.9rem',
-    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    fontFamily: 'var(--font-body)',
     fontWeight: '500',
     color: isScrolled ? 'var(--color-text)' : 'white',
     textDecoration: 'none',

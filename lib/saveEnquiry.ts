@@ -81,7 +81,7 @@ export async function saveEnquiry(input: EnquiryInput): Promise<boolean> {
 export async function sendEnquiryEmail(fields: Record<string, string>): Promise<boolean> {
   try {
     const fd = new FormData()
-    fd.append('access_key', '505625ac-de77-4afc-8da0-3ebf5c632d45')
+    fd.append('access_key', process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? '')
     for (const [k, v] of Object.entries(fields)) fd.append(k, v)
     const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
     const data = await res.json()

@@ -8,13 +8,13 @@ export default function AmenitiesPage() {
   return (
     <div style={{ 
       minHeight: '100vh', 
-      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+      fontFamily: 'var(--font-body)'
     }}>
       <Navigation />
       
       {/* Hero Section */}
       <section style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
         padding: '6rem 2rem 4rem',
         textAlign: 'center',
         color: 'white'
@@ -107,13 +107,13 @@ export default function AmenitiesPage() {
                 fontSize: '1.5rem',
                 fontWeight: '600',
                 marginBottom: '1rem',
-                color: '#1a202c',
+                color: 'var(--color-text)',
                 textAlign: 'center'
               }}>
                 {amenity.title}
               </h3>
               <p style={{
-                color: '#4a5568',
+                color: 'var(--color-text-muted)',
                 lineHeight: '1.7',
                 fontSize: '1rem',
                 textAlign: 'center'
@@ -127,7 +127,7 @@ export default function AmenitiesPage() {
 
       {/* Additional Features Section */}
       <section style={{
-        background: '#f8fafc',
+        background: 'var(--color-cream-warm)',
         padding: '4rem 1rem'
       }}>
         <div style={{
@@ -139,14 +139,14 @@ export default function AmenitiesPage() {
             fontWeight: '700',
             textAlign: 'center',
             marginBottom: '1rem',
-            color: '#1a202c'
+            color: 'var(--color-text)'
           }}>
             Additional Features & Facilities
           </h2>
           <div style={{
             width: '100px',
             height: '4px',
-            background: 'linear-gradient(90deg, #667eea 0%, #764ba2 100%)',
+            background: 'linear-gradient(90deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
             margin: '0 auto 3rem',
             borderRadius: '2px'
           }}></div>
@@ -183,7 +183,7 @@ export default function AmenitiesPage() {
               onMouseOver={(e) => {
                 e.currentTarget.style.transform = 'translateX(5px)';
                 e.currentTarget.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
-                e.currentTarget.style.background = '#f0f4f8';
+                e.currentTarget.style.background = 'var(--color-cream-warm)';
               }}
               onMouseOut={(e) => {
                 e.currentTarget.style.transform = 'translateX(0)';
@@ -194,7 +194,7 @@ export default function AmenitiesPage() {
                   width: '40px',
                   height: '40px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -202,7 +202,7 @@ export default function AmenitiesPage() {
                 }}>
                   <span style={{ color: 'white', fontSize: '1.2rem' }}>✓</span>
                 </div>
-                <span style={{ fontSize: '1rem', color: '#2d3748', fontWeight: '500' }}>{feature}</span>
+                <span style={{ fontSize: '1rem', color: 'var(--color-text)', fontWeight: '500' }}>{feature}</span>
               </div>
             ))}
           </div>
@@ -220,7 +220,7 @@ export default function AmenitiesPage() {
           fontWeight: '700',
           textAlign: 'center',
           marginBottom: '3rem',
-          color: '#1a202c'
+          color: 'var(--color-text)'
         }}>
           Amenities by Category
         </h2>
@@ -241,7 +241,7 @@ export default function AmenitiesPage() {
               fontSize: '1.5rem',
               fontWeight: '600',
               marginBottom: '1.5rem',
-              color: '#667eea'
+              color: 'var(--color-sage)'
             }}>
               ✨ Luxury & Comfort
             </h3>
@@ -253,8 +253,8 @@ export default function AmenitiesPage() {
               {['Private Pool', 'Air Conditioning', 'Premium Beddings', 'Modern Furnishings', 'Hot Water 24/7'].map((item, i) => (
                 <li key={i} style={{
                   padding: '0.75rem 0',
-                  borderBottom: i < 4 ? '1px solid #e5e7eb' : 'none',
-                  color: '#4a5568',
+                  borderBottom: i < 4 ? '1px solid var(--color-border)' : 'none',
+                  color: 'var(--color-text-muted)',
                   fontSize: '1rem'
                 }}>
                   ✓ {item}
@@ -274,7 +274,7 @@ export default function AmenitiesPage() {
               fontSize: '1.5rem',
               fontWeight: '600',
               marginBottom: '1.5rem',
-              color: '#667eea'
+              color: 'var(--color-sage)'
             }}>
               🎮 Entertainment
             </h3>
@@ -286,8 +286,8 @@ export default function AmenitiesPage() {
               {['Sound System', 'Projector Setup', 'Indoor Games', 'TV with Cable', 'WiFi Internet'].map((item, i) => (
                 <li key={i} style={{
                   padding: '0.75rem 0',
-                  borderBottom: i < 4 ? '1px solid #e5e7eb' : 'none',
-                  color: '#4a5568',
+                  borderBottom: i < 4 ? '1px solid var(--color-border)' : 'none',
+                  color: 'var(--color-text-muted)',
                   fontSize: '1rem'
                 }}>
                   ✓ {item}
@@ -307,7 +307,7 @@ export default function AmenitiesPage() {
               fontSize: '1.5rem',
               fontWeight: '600',
               marginBottom: '1.5rem',
-              color: '#667eea'
+              color: 'var(--color-sage)'
             }}>
               🌳 Outdoor Activities
             </h3>
@@ -319,8 +319,8 @@ export default function AmenitiesPage() {
               {['Large Lawn Area', 'BBQ Setup', 'Bonfire Pit', 'Outdoor Seating', 'Garden View'].map((item, i) => (
                 <li key={i} style={{
                   padding: '0.75rem 0',
-                  borderBottom: i < 4 ? '1px solid #e5e7eb' : 'none',
-                  color: '#4a5568',
+                  borderBottom: i < 4 ? '1px solid var(--color-border)' : 'none',
+                  color: 'var(--color-text-muted)',
                   fontSize: '1rem'
                 }}>
                   ✓ {item}
@@ -340,7 +340,7 @@ export default function AmenitiesPage() {
               fontSize: '1.5rem',
               fontWeight: '600',
               marginBottom: '1.5rem',
-              color: '#667eea'
+              color: 'var(--color-sage)'
             }}>
               🔒 Safety & Security
             </h3>
@@ -352,8 +352,8 @@ export default function AmenitiesPage() {
               {['Security Guard', 'CCTV Surveillance', 'First Aid Kit', 'Fire Safety', 'Power Backup'].map((item, i) => (
                 <li key={i} style={{
                   padding: '0.75rem 0',
-                  borderBottom: i < 4 ? '1px solid #e5e7eb' : 'none',
-                  color: '#4a5568',
+                  borderBottom: i < 4 ? '1px solid var(--color-border)' : 'none',
+                  color: 'var(--color-text-muted)',
                   fontSize: '1rem'
                 }}>
                   ✓ {item}
@@ -366,7 +366,7 @@ export default function AmenitiesPage() {
 
       {/* CTA Section */}
       <section style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
         padding: '5rem 1rem',
         textAlign: 'center',
         color: 'white'
@@ -395,7 +395,7 @@ export default function AmenitiesPage() {
           <Link href="/contact">
             <button style={{
               background: 'white',
-              color: '#667eea',
+              color: 'var(--color-sage)',
               padding: '1rem 2.5rem',
               borderRadius: '8px',
               fontSize: '1.1rem',
@@ -430,7 +430,7 @@ export default function AmenitiesPage() {
             }}
             onMouseOver={(e) => {
               e.currentTarget.style.background = 'white';
-              e.currentTarget.style.color = '#667eea';
+              e.currentTarget.style.color = 'var(--color-sage)';
             }}
             onMouseOut={(e) => {
               e.currentTarget.style.background = 'transparent';

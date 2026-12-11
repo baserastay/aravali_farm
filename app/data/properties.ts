@@ -15,6 +15,18 @@ export type FarmProperty = PropertyItem & {
   perfectFor: string[]
 }
 
+// House rules shown on every property page. Edit to match how the farm is run.
+const HOUSE_RULES = [
+  'Valid government photo ID required for all guests at check-in',
+  'Check-in and check-out times as confirmed at booking',
+  'Children must be supervised by an adult in and around the pool',
+  'No glass bottles or food in the pool area',
+  'Music allowed at a moderate volume; keep it low after 10 PM',
+  'No smoking inside the rooms',
+  'Guests are responsible for any damage to the property',
+  'Only the number of guests confirmed at booking are allowed',
+]
+
 export const properties: FarmProperty[] = [
   {
     id: 'gurgaon',
@@ -46,6 +58,7 @@ export const properties: FarmProperty[] = [
     ],
     amenities: ['Private Swimming Pool', 'Gazebo', 'Football', 'Cricket', 'Spacious lawn', 'Living room', 'Bonfire area', 'Music allowed', 'Parking'],
     perfectFor: ['Birthday parties', 'Family get-togethers', 'Corporate outings', 'Weekend stays'],
+    houseRules: HOUSE_RULES,
     faqs: [],
     bookedDates: [],
     cardTitle: 'Aravali Farm', cardLocation: 'Gurgaon, Delhi NCR', cardPrice: '', coverImage: IMG + 'Property-1.png',
@@ -80,6 +93,7 @@ export const properties: FarmProperty[] = [
     ],
     amenities: ['Private Swimming Pool', 'Gazebo', 'Football', 'Cricket', 'Poolside seating', 'Separate lounge', 'Garden', 'Bonfire area', 'Parking'],
     perfectFor: ['Intimate parties', 'Day-outs', 'Staycations', 'Pre-wedding shoots'],
+    houseRules: HOUSE_RULES,
     faqs: [],
     bookedDates: [],
     cardTitle: 'Aravali Farm', cardLocation: 'Noida, Delhi NCR', cardPrice: '', coverImage: IMG + 'Pool-2.png',

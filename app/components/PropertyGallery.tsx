@@ -118,7 +118,7 @@ export default function PropertyGallery() {
               borderRadius: '16px',
               overflow: 'hidden',
               boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-              border: '1px solid #f3f4f6',
+              border: '1px solid var(--color-cream-warm)',
               transition: 'all 0.3s ease',
               cursor: 'pointer'
             }}
@@ -176,19 +176,19 @@ export default function PropertyGallery() {
                   fontWeight: '600',
                   fontSize: '1.125rem',
                   marginBottom: '0.25rem',
-                  color: '#111827',
+                  color: 'var(--color-text)',
                   lineHeight: '1.4',
-                  fontFamily: 'sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}
               >
                 {property.title}
               </h3>
               <p 
                 style={{
-                  color: '#6B7280',
+                  color: 'var(--color-text-muted)',
                   fontSize: '0.875rem',
                   marginBottom: '0.75rem',
-                  fontFamily: 'sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}
               >
                 {property.location}
@@ -205,12 +205,12 @@ export default function PropertyGallery() {
                 <span 
                   style={{
                     padding: '4px 12px',
-                    background: '#f3f4f6',
+                    background: 'var(--color-cream-warm)',
                     borderRadius: '4px',
                     fontSize: '0.875rem',
                     fontWeight: '500',
-                    color: '#374151',
-                    fontFamily: 'sans-serif'
+                    color: 'var(--color-text)',
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   {property.bedrooms} bedrooms
@@ -218,12 +218,12 @@ export default function PropertyGallery() {
                 <span 
                   style={{
                     padding: '4px 12px',
-                    background: '#f3f4f6',
+                    background: 'var(--color-cream-warm)',
                     borderRadius: '4px',
                     fontSize: '0.875rem',
                     fontWeight: '500',
-                    color: '#374151',
-                    fontFamily: 'sans-serif'
+                    color: 'var(--color-text)',
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   {property.bathrooms} bathrooms
@@ -237,24 +237,24 @@ export default function PropertyGallery() {
                 }}
                 style={{
                   width: '100%',
-                  border: '1px solid #D1D5DB',
+                  border: '1px solid var(--color-border)',
                   borderRadius: '8px',
                   padding: '0.5rem',
                   fontSize: '0.875rem',
                   fontWeight: '500',
-                color: '#111111',
+                color: 'var(--color-text)',
                 background: 'transparent',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
-                  fontFamily: 'sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}
                 onMouseOver={(e) => {
-                e.currentTarget.style.background = '#111111';
+                e.currentTarget.style.background = 'var(--color-text)';
                 e.currentTarget.style.color = 'white';
                 }}
                 onMouseOut={(e) => {
                   e.currentTarget.style.background = 'transparent';
-                e.currentTarget.style.color = '#111111';
+                e.currentTarget.style.color = 'var(--color-text)';
                 }}
               >
                 Check Availability

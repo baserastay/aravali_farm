@@ -118,7 +118,7 @@ export default function FarmhouseCards({ title }: { title?: string }) {
                 .fh-title { max-width: 1200px; margin: 0 auto; padding: 3rem 1.25rem 0; text-align: center; }
         .fh-title h2 { font-size: clamp(2.5rem, 6vw, 4rem); color: var(--color-text); margin: 0 0 0.5rem; letter-spacing: 0.15em; font-weight: 600; letter-spacing: 0.04em; }
         .fh-title div { height: 2px; background: var(--color-accent); }
-        .fh { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: radial-gradient(ellipse at 15% 0%, rgba(232,199,122,.18), transparent 50%), radial-gradient(ellipse at 90% 60%, rgba(46,133,64,.10), transparent 55%), linear-gradient(180deg, #eef4ee 0%, #f8f6f0 100%); color: var(--color-text); min-height: 100vh; }
+        .fh { font-family: var(--font-body); background: radial-gradient(ellipse at 15% 0%, rgba(232,199,122,.18), transparent 50%), radial-gradient(ellipse at 90% 60%, rgba(46,133,64,.10), transparent 55%), linear-gradient(180deg, var(--color-cream-section) 0%, var(--color-cream-warm) 100%); color: var(--color-text); min-height: 100vh; }
         .fh-hero {
           background: linear-gradient(rgba(30, 36, 31, 0.6), rgba(30, 36, 31, 0.75)),
             url('/Images/Aravali Farm Images/Property-1.png') center/cover;
@@ -138,7 +138,7 @@ export default function FarmhouseCards({ title }: { title?: string }) {
         .fh-card.rev .fh-gallery { order: 2; }
 
         .fh-gallery { min-width: 0; }
-        .fh-main { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #ddd; touch-action: pan-y; }
+        .fh-main { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--color-border); touch-action: pan-y; }
         .fh-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
         .fh-main img.on { opacity: 1; }
         .fh-arrow {
@@ -173,9 +173,9 @@ export default function FarmhouseCards({ title }: { title?: string }) {
         .fh-tag { color: var(--color-accent); font-weight: 500; margin: 0.3rem 0 1rem; }
         .fh-desc { color: var(--color-text-muted); line-height: 1.7; margin: 0 0 1.5rem; }
         .fh-info h3 { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-soft); margin: 0 0 0.75rem; }
-        .fh-hl { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-        .fh-hl li { display: flex; align-items: center; gap: 0.5rem; background: var(--color-cream-warm); border-radius: 10px; padding: 0.6rem 0.7rem; font-size: 0.88rem; }
-        .fh-hl span { font-size: 1.1rem; }
+        .fh-hl { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .fh-hl li { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--color-cream-warm); border: 1px solid var(--color-border); border-radius: 999px; padding: 0.42rem 0.9rem 0.42rem 0.7rem; font-size: 0.86rem; color: var(--color-text); white-space: nowrap; }
+        .fh-hl span { font-size: 1rem; line-height: 1; }
         .fh-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
         .fh-chips span { border: 1px solid var(--color-border); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.85rem; color: var(--color-text-muted); }
         .fh-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }

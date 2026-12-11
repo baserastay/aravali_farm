@@ -4,7 +4,6 @@ import PropertyPhotos from "@/app/components/PropertyPhotos";
 import Themes from "@/app/components/Themes";
 import ContentSections from "@/app/components/ContentSections";
 import ContactForm from "@/app/components/ContactForm";
-import TrustedBySection from '@/app/components/TrustedBySection';
 import ClientReview from '@/app/components/ClientReview';
 import Footer from "@/app/components/Footer";
 import Navigation from '@/app/components/Navigation'
@@ -20,7 +19,6 @@ export default function GurgaonHome() {
         <Themes />
         {/* <ContentSections /> */}
         {/* <ContactForm /> */}
-        <TrustedBySection />
         <ClientReview />
         <Footer />
       </div>

@@ -25,10 +25,10 @@ const Footer = () => {
 
       <footer
         style={{
-          backgroundColor: '#efe9e1',
+          backgroundColor: 'var(--color-cream-warm)',
           borderTop: '1px solid rgba(0,0,0,0.1)',
-          fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-          color: '#333',
+          fontFamily: 'var(--font-body)',
+          color: 'var(--color-text)',
         }}
       >
         <div
@@ -44,17 +44,17 @@ const Footer = () => {
           }}
         >
           {/* Brand */}
- <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+ <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: 'fit-content' }}>
   <h2
     style={{
       fontSize: '2.35rem',
       fontWeight: '700',
-      color: '#111',
+      color: 'var(--color-text)',
       margin: 0,
-      fontFamily: "'Playfair Display', serif",
+      fontFamily: 'var(--font-heading)',
     }}
   >
-    FarmStay Booking
+    Aravali Farm Stay
   </h2>
 
   <p
@@ -62,12 +62,13 @@ const Footer = () => {
       fontSize: '1.3rem',        // smaller text
       fontWeight: '300',         // thinner font
       letterSpacing: '0.09em',
-      color: '#5a5a5a',
+      color: 'var(--color-text-muted)',
       lineHeight: 1.5,
       margin: 0,
+      textAlign: 'center',
     }}
   >
-     1BHK · 2BHK · 3BHK · 4BHK <br />
+     2BHK · 3BHK <br />
     ( Pool in Every Farmhouse)
   </p>
 </div>
@@ -95,13 +96,13 @@ const Footer = () => {
             >
               Quick Links
             </span>
-            <Link className="ft-link" href="/" style={{ fontSize: '0.9rem', color: '#333', textDecoration: 'none' }}>
+            <Link className="ft-link" href="/" style={{ fontSize: '0.9rem', color: 'var(--color-text)', textDecoration: 'none' }}>
               Home
             </Link>
-            <Link className="ft-link" href="/farmhouse" style={{ fontSize: '0.9rem', color: '#333', textDecoration: 'none' }}>
+            <Link className="ft-link" href="/farmhouse" style={{ fontSize: '0.9rem', color: 'var(--color-text)', textDecoration: 'none' }}>
               Farmhouse
             </Link>
-            <Link className="ft-link" href="/contact" style={{ fontSize: '0.9rem', color: '#333', textDecoration: 'none' }}>
+            <Link className="ft-link" href="/contact" style={{ fontSize: '0.9rem', color: 'var(--color-text)', textDecoration: 'none' }}>
               Contact Us
             </Link>
           </div>
@@ -134,7 +135,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               style={{
                 fontSize: '0.9rem',
-                color: '#333',
+                color: 'var(--color-text)',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -148,7 +149,7 @@ const Footer = () => {
               href={`tel:${contact.tel}`}
               style={{
                 fontSize: '0.9rem',
-                color: '#333',
+                color: 'var(--color-text)',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -164,7 +165,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               style={{
                 fontSize: '0.9rem',
-                color: '#333',
+                color: 'var(--color-text)',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -189,11 +190,11 @@ const Footer = () => {
             style={{
               margin: 0,
               fontSize: '0.8rem',
-              color: '#666',
+              color: 'var(--color-text-muted)',
               letterSpacing: '0.02em',
             }}
           >
-            © 2026 www.farmstaybooking.fun — All rights reserved · Choudhary&apos;s Family
+            © 2027 www.aravlifarm.com — All rights reserved · Choudhary&apos;s Family
           </p>
         </div>
         {/* Floating WhatsApp button */}
@@ -217,15 +218,6 @@ const Footer = () => {
             boxShadow: '0 4px 14px rgba(45, 138, 110, 0.45)',
             zIndex: 999,
             textDecoration: 'none',
-            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-          }}
-          onMouseOver={(e) => {
-            e.currentTarget.style.transform = 'scale(1.08)'
-            e.currentTarget.style.boxShadow = '0 6px 20px rgba(45, 138, 110, 0.5)'
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.transform = 'scale(1)'
-            e.currentTarget.style.boxShadow = '0 4px 14px rgba(45, 138, 110, 0.45)'
           }}
         >
           <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -47,7 +47,6 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
         maxHeight: '90vh',
         overflowY: 'auto',
         boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-        animation: 'slideIn 0.3s ease',
         position: 'relative',
         margin: 'auto'
       }} onClick={(e) => e.stopPropagation()}>
@@ -68,21 +67,21 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: '50%',
-            color: '#6b7280',
+            color: 'var(--color-text-muted)',
             transition: 'all 0.2s ease',
             zIndex: 10
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = '#f3f4f6'
-            e.currentTarget.style.color = '#1f2937'
+            e.currentTarget.style.backgroundColor = 'var(--color-cream-warm)'
+            e.currentTarget.style.color = 'var(--color-text)'
           }}
           onMouseOut={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent'
-            e.currentTarget.style.color = '#6b7280'
+            e.currentTarget.style.color = 'var(--color-text-muted)'
           }}
           onTouchStart={(e) => {
-            e.currentTarget.style.backgroundColor = '#f3f4f6'
-            e.currentTarget.style.color = '#1f2937'
+            e.currentTarget.style.backgroundColor = 'var(--color-cream-warm)'
+            e.currentTarget.style.color = 'var(--color-text)'
           }}
         >
           ✕
@@ -113,14 +112,14 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
           textAlign: 'center',
           fontSize: '1.5rem',
           fontWeight: '700',
-          color: '#1a202c',
+          color: 'var(--color-text)',
           marginBottom: '0.25rem'
         }}>
           Message Sent Successfully!
         </h2>
         <p style={{
           textAlign: 'center',
-          color: '#4a5568',
+          color: 'var(--color-text-muted)',
           fontSize: '0.9rem',
           marginBottom: '1.25rem'
         }}>
@@ -140,15 +139,15 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
               alignItems: 'center',
               gap: '0.75rem',
               padding: '0.75rem',
-              background: '#f8fafc',
+              background: 'var(--color-cream-warm)',
               borderRadius: '10px',
-              border: '1px solid #e5e7eb'
+              border: '1px solid var(--color-border)'
             }} className="phone-number-item">
               <div style={{
                 width: '35px',
                 height: '35px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #25D366 0%, #20BA5A 100%)',
+                background: 'linear-gradient(135deg, var(--color-whatsapp) 0%, var(--color-sage-dark) 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -161,7 +160,7 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                 <p style={{
                   margin: 0,
                   fontSize: '0.875rem',
-                  color: '#374151',
+                  color: 'var(--color-text)',
                   fontWeight: '600',
                   wordBreak: 'break-word'
                 }}>
@@ -176,7 +175,7 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: 'linear-gradient(135deg, #25D366 0%, #20BA5A 100%)',
+                  background: 'linear-gradient(135deg, var(--color-whatsapp) 0%, var(--color-sage-dark) 100%)',
                   color: 'white',
                   padding: '0.5rem 1rem',
                   borderRadius: '8px',
@@ -410,8 +409,8 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         width: '100%',
         padding: '1.5rem',
         background: isHovered 
-          ? 'linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%)' 
-          : 'linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%)',
+          ? 'linear-gradient(135deg, var(--color-cream-warm) 0%, var(--color-border) 100%)' 
+          : 'linear-gradient(135deg, var(--color-cream-warm) 0%, var(--color-cream-warm) 100%)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -447,7 +446,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
       }}>
         <p style={{
           margin: 0,
-          color: '#4a4a4a',
+          color: 'var(--color-text)',
           lineHeight: '1.6',
           fontSize: '1rem'
         }}>
@@ -621,7 +620,7 @@ export default function ContactPage() {
     try {
       // Prepare form data for web3forms
       const formDataToSend = new FormData()
-      formDataToSend.append('access_key', '505625ac-de77-4afc-8da0-3ebf5c632d45')
+      formDataToSend.append('access_key', process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? '')
       formDataToSend.append('name', formData.name)
       formDataToSend.append('email', formData.email)
       formDataToSend.append('phone', formData.phone)
@@ -674,7 +673,7 @@ export default function ContactPage() {
   return (
     <div style={{ 
       minHeight: '100vh', 
-      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+      fontFamily: 'var(--font-body)'
     }}>
       {/* Navigation */}
       <Navigation />
@@ -684,7 +683,7 @@ export default function ContactPage() {
         padding: 'clamp(3rem, 8vw, 6rem) 0',
         position: 'relative',
         overflow: 'hidden',
-        backgroundColor: '#1f3d2b',
+        backgroundColor: 'var(--color-sage-dark)',
         minHeight: 'clamp(300px, 42vh, 420px)',
         paddingBottom: 'clamp(5rem, 10vw, 7rem)',
         display: 'flex',
@@ -768,7 +767,7 @@ export default function ContactPage() {
             <div style={{
               flex: '1',
               padding: '0.75rem 1rem',
-              borderRight: '1px solid #e5e7eb',
+              borderRight: '1px solid var(--color-border)',
               background: '#ffffff',
               position: 'relative',
               minWidth: '200px',
@@ -778,7 +777,7 @@ export default function ContactPage() {
             }}>
               <label style={{
                 fontSize: '0.8125rem',
-                color: '#374151',
+                color: 'var(--color-text)',
                 marginBottom: '0.25rem',
                 fontWeight: '500',
                 display: 'block'
@@ -798,7 +797,7 @@ export default function ContactPage() {
                     top: '50%',
                     transform: 'translateY(-50%)',
                     fontSize: '0.95rem',
-                    color: '#9ca3af',
+                    color: 'var(--color-text-soft)',
                     pointerEvents: 'none',
                     zIndex: 0
                   }}>
@@ -817,7 +816,7 @@ export default function ContactPage() {
                     outline: 'none',
                     background: 'transparent',
                     fontSize: '0.95rem',
-                    color: '#111827',
+                    color: 'var(--color-text)',
                     padding: '0.35rem 0.5rem 0.35rem 0',
                     fontFamily: 'inherit',
                     cursor: 'pointer',
@@ -829,7 +828,7 @@ export default function ContactPage() {
                 />
                 <span style={{
                   fontSize: '1.25rem',
-                  color: '#6b7280',
+                  color: 'var(--color-text-muted)',
                   marginLeft: '0.5rem',
                   display: 'flex',
                   alignItems: 'center',
@@ -852,7 +851,7 @@ export default function ContactPage() {
             <div style={{
               flex: '1',
               padding: '0.75rem 1rem',
-              borderRight: '1px solid #e5e7eb',
+              borderRight: '1px solid var(--color-border)',
               background: '#ffffff',
               position: 'relative',
               minWidth: '200px',
@@ -862,7 +861,7 @@ export default function ContactPage() {
             }}>
               <label style={{
                 fontSize: '0.8125rem',
-                color: '#374151',
+                color: 'var(--color-text)',
                 marginBottom: '0.25rem',
                 fontWeight: '500',
                 display: 'block'
@@ -882,7 +881,7 @@ export default function ContactPage() {
                     top: '50%',
                     transform: 'translateY(-50%)',
                     fontSize: '0.95rem',
-                    color: '#9ca3af',
+                    color: 'var(--color-text-soft)',
                     pointerEvents: 'none',
                     zIndex: 0
                   }}>
@@ -901,7 +900,7 @@ export default function ContactPage() {
                     outline: 'none',
                     background: 'transparent',
                     fontSize: '0.95rem',
-                    color: '#111827',
+                    color: 'var(--color-text)',
                     padding: '0.35rem 0.5rem 0.35rem 0',
                     fontFamily: 'inherit',
                     cursor: 'pointer',
@@ -913,7 +912,7 @@ export default function ContactPage() {
                 />
                 <span style={{
                   fontSize: '1.25rem',
-                  color: '#6b7280',
+                  color: 'var(--color-text-muted)',
                   marginLeft: '0.5rem',
                   display: 'flex',
                   alignItems: 'center',
@@ -936,7 +935,7 @@ export default function ContactPage() {
             <div style={{
               flex: '1',
               padding: '0.75rem 1rem',
-              borderRight: '1px solid #e5e7eb',
+              borderRight: '1px solid var(--color-border)',
               background: '#ffffff',
               position: 'relative',
               minWidth: '200px',
@@ -946,7 +945,7 @@ export default function ContactPage() {
             }}>
               <label style={{
                 fontSize: '0.8125rem',
-                color: '#374151',
+                color: 'var(--color-text)',
                 marginBottom: '0.25rem',
                 fontWeight: '500',
                 display: 'block'
@@ -969,7 +968,7 @@ export default function ContactPage() {
                     outline: 'none',
                     background: 'transparent',
                     fontSize: '0.95rem',
-                    color: bookingSearch.numberOfPeople ? '#111827' : '#9ca3af',
+                    color: bookingSearch.numberOfPeople ? 'var(--color-text)' : 'var(--color-text-soft)',
                     padding: '0.35rem 2rem 0.35rem 0',
                     fontFamily: 'inherit',
                     appearance: 'none',
@@ -977,7 +976,7 @@ export default function ContactPage() {
                     flex: 1
                   }}
                 >
-                  <option value="" disabled style={{ color: '#9ca3af' }}>Select guests</option>
+                  <option value="" disabled style={{ color: 'var(--color-text-soft)' }}>Select guests</option>
                   <option value="1-5">1-5</option>
                   <option value="6-8">6-8</option>
                   <option value="9-12">9-12</option>
@@ -994,7 +993,7 @@ export default function ContactPage() {
                   top: '50%',
                   transform: 'translateY(-50%)',
                   pointerEvents: 'none',
-                  color: '#6b7280',
+                  color: 'var(--color-text-muted)',
                   fontSize: '0.875rem'
                 }}>▼</span>
               </div>
@@ -1011,7 +1010,7 @@ export default function ContactPage() {
             <div style={{
               flex: '1',
               padding: '0.75rem 1rem',
-              borderRight: '1px solid #e5e7eb',
+              borderRight: '1px solid var(--color-border)',
               background: '#ffffff',
               position: 'relative',
               minWidth: '200px',
@@ -1021,7 +1020,7 @@ export default function ContactPage() {
             }}>
               <label style={{
                 fontSize: '0.8125rem',
-                color: '#374151',
+                color: 'var(--color-text)',
                 marginBottom: '0.25rem',
                 fontWeight: '500',
                 display: 'block'
@@ -1047,7 +1046,7 @@ export default function ContactPage() {
                     outline: 'none',
                     background: 'transparent',
                     fontSize: '0.95rem',
-                    color: '#111827',
+                    color: 'var(--color-text)',
                     padding: '0.35rem 0',
                     fontFamily: 'inherit',
                     flex: 1
@@ -1074,7 +1073,7 @@ export default function ContactPage() {
                 style={{
                   padding: '0.75rem 3.25rem',
                   minWidth: '120px',
-                  background: '#1f3d2b',
+                  background: 'var(--color-sage-dark)',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '0',
@@ -1090,10 +1089,10 @@ export default function ContactPage() {
                   justifyContent: 'center'
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.background = '#2a5139'
+                  e.currentTarget.style.background = 'var(--color-sage)'
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.background = '#1f3d2b'
+                  e.currentTarget.style.background = 'var(--color-sage-dark)'
                 }}
               >
                 Search
@@ -1152,18 +1151,18 @@ export default function ContactPage() {
           }}>
             {submitStatus === 'success' && (
               <div style={{
-                background: '#d4edda',
-                color: '#155724',
+                background: 'var(--color-cream-section)',
+                color: 'var(--color-sage-dark)',
                 padding: '1rem 1.5rem',
                 borderRadius: '8px',
                 marginBottom: '2rem',
-                border: '1px solid #c3e6cb'
+                border: '1px solid var(--color-border)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   <div style={{
                     width: '24px',
                     height: '24px',
-                    background: '#28a745',
+                    background: 'var(--color-sage)',
                     borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
@@ -1187,7 +1186,7 @@ export default function ContactPage() {
                     display: 'block',
                     fontSize: '0.9rem',
                     fontWeight: '600',
-                    color: '#374151',
+                    color: 'var(--color-text)',
                     marginBottom: '0.5rem'
                   }}>Full Name *</label>
                   <input
@@ -1198,7 +1197,7 @@ export default function ContactPage() {
                     style={{
                       width: '100%',
                       padding: '1rem',
-                      border: errors.name ? '2px solid #ef4444' : '2px solid #e5e7eb',
+                      border: errors.name ? '2px solid #ef4444' : '2px solid var(--color-border)',
                       borderRadius: '8px',
                       fontSize: '1rem',
                       transition: 'all 0.3s ease',
@@ -1213,7 +1212,7 @@ export default function ContactPage() {
                         e.target.style.borderColor = '#ef4444';
                         e.target.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
                       } else {
-                        e.target.style.borderColor = '#e5e7eb';
+                        e.target.style.borderColor = 'var(--color-border)';
                         e.target.style.boxShadow = 'none';
                       }
                     }}
@@ -1233,7 +1232,7 @@ export default function ContactPage() {
                     display: 'block',
                     fontSize: '0.9rem',
                     fontWeight: '600',
-                    color: '#374151',
+                    color: 'var(--color-text)',
                     marginBottom: '0.5rem'
                   }}>Phone Number *</label>
                   <input
@@ -1245,7 +1244,7 @@ export default function ContactPage() {
                     style={{
                       width: '100%',
                       padding: '1rem',
-                      border: errors.phone ? '2px solid #ef4444' : '2px solid #e5e7eb',
+                      border: errors.phone ? '2px solid #ef4444' : '2px solid var(--color-border)',
                       borderRadius: '8px',
                       fontSize: '1rem',
                       transition: 'all 0.3s ease',
@@ -1260,7 +1259,7 @@ export default function ContactPage() {
                         e.target.style.borderColor = '#ef4444';
                         e.target.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
                       } else {
-                        e.target.style.borderColor = '#e5e7eb';
+                        e.target.style.borderColor = 'var(--color-border)';
                         e.target.style.boxShadow = 'none';
                       }
                     }}
@@ -1282,7 +1281,7 @@ export default function ContactPage() {
                     display: 'block',
                     fontSize: '0.9rem',
                     fontWeight: '600',
-                    color: '#374151',
+                    color: 'var(--color-text)',
                     marginBottom: '0.5rem'
                   }}>Email Address *</label>
                   <input
@@ -1293,7 +1292,7 @@ export default function ContactPage() {
                     style={{
                       width: '100%',
                       padding: '1rem',
-                      border: errors.email ? '2px solid #ef4444' : '2px solid #e5e7eb',
+                      border: errors.email ? '2px solid #ef4444' : '2px solid var(--color-border)',
                       borderRadius: '8px',
                       fontSize: '1rem',
                       transition: 'all 0.3s ease',
@@ -1308,7 +1307,7 @@ export default function ContactPage() {
                         e.target.style.borderColor = '#ef4444';
                         e.target.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
                       } else {
-                        e.target.style.borderColor = '#e5e7eb';
+                        e.target.style.borderColor = 'var(--color-border)';
                         e.target.style.boxShadow = 'none';
                       }
                     }}
@@ -1328,7 +1327,7 @@ export default function ContactPage() {
                     display: 'block',
                     fontSize: '0.9rem',
                     fontWeight: '600',
-                    color: '#374151',
+                    color: 'var(--color-text)',
                     marginBottom: '0.5rem'
                   }}>Number of Guests</label>
                   <select
@@ -1338,7 +1337,7 @@ export default function ContactPage() {
                     style={{
                       width: '100%',
                       padding: '1rem',
-                      border: '2px solid #e5e7eb',
+                      border: '2px solid var(--color-border)',
                       borderRadius: '8px',
                       fontSize: '1rem',
                       transition: 'all 0.3s ease',
@@ -1350,7 +1349,7 @@ export default function ContactPage() {
                       e.target.style.boxShadow = '0 0 0 3px rgba(166, 124, 91, 0.2)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = '#e5e7eb';
+                      e.target.style.borderColor = 'var(--color-border)';
                       e.target.style.boxShadow = 'none';
                     }}
                   >
@@ -1375,7 +1374,7 @@ export default function ContactPage() {
                     display: 'block',
                     fontSize: '0.9rem',
                     fontWeight: '600',
-                    color: '#374151',
+                    color: 'var(--color-text)',
                     marginBottom: '0.5rem'
                   }}>Check-in Date *</label>
                   <input
@@ -1387,7 +1386,7 @@ export default function ContactPage() {
                     style={{
                       width: '100%',
                       padding: '1rem',
-                      border: errors.checkInDate ? '2px solid #ef4444' : '2px solid #e5e7eb',
+                      border: errors.checkInDate ? '2px solid #ef4444' : '2px solid var(--color-border)',
                       borderRadius: '8px',
                       fontSize: '1rem',
                       transition: 'all 0.3s ease',
@@ -1402,7 +1401,7 @@ export default function ContactPage() {
                         e.target.style.borderColor = '#ef4444';
                         e.target.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
                       } else {
-                        e.target.style.borderColor = '#e5e7eb';
+                        e.target.style.borderColor = 'var(--color-border)';
                         e.target.style.boxShadow = 'none';
                       }
                     }}
@@ -1421,7 +1420,7 @@ export default function ContactPage() {
                     display: 'block',
                     fontSize: '0.9rem',
                     fontWeight: '600',
-                    color: '#374151',
+                    color: 'var(--color-text)',
                     marginBottom: '0.5rem'
                   }}>Check-out Date *</label>
                   <input
@@ -1433,7 +1432,7 @@ export default function ContactPage() {
                     style={{
                       width: '100%',
                       padding: '1rem',
-                      border: errors.checkOutDate ? '2px solid #ef4444' : '2px solid #e5e7eb',
+                      border: errors.checkOutDate ? '2px solid #ef4444' : '2px solid var(--color-border)',
                       borderRadius: '8px',
                       fontSize: '1rem',
                       transition: 'all 0.3s ease',
@@ -1448,7 +1447,7 @@ export default function ContactPage() {
                         e.target.style.borderColor = '#ef4444';
                         e.target.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
                       } else {
-                        e.target.style.borderColor = '#e5e7eb';
+                        e.target.style.borderColor = 'var(--color-border)';
                         e.target.style.boxShadow = 'none';
                       }
                     }}
@@ -1468,7 +1467,7 @@ export default function ContactPage() {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '600',
-                  color: '#374151',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem'
                 }}>Message</label>
                 <textarea
@@ -1479,7 +1478,7 @@ export default function ContactPage() {
                   style={{
                     width: '100%',
                     padding: '1rem',
-                    border: '2px solid #e5e7eb',
+                    border: '2px solid var(--color-border)',
                     borderRadius: '8px',
                     fontSize: '1rem',
                     transition: 'all 0.3s ease',
@@ -1492,7 +1491,7 @@ export default function ContactPage() {
                     e.target.style.boxShadow = '0 0 0 3px rgba(166, 124, 91, 0.2)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = '#e5e7eb';
+                    e.target.style.borderColor = 'var(--color-border)';
                     e.target.style.boxShadow = 'none';
                   }}
                   placeholder="Tell us about your requirements, number of guests, or any special requests (optional)..."
@@ -1582,7 +1581,7 @@ export default function ContactPage() {
           <div style={{
             width: '80px',
             height: '3px',
-            background: 'linear-gradient(90deg, #000000 0%, #666666 100%)',
+            background: 'linear-gradient(90deg, #000000 0%, var(--color-text-muted) 100%)',
             borderRadius: '2px',
             margin: '0 auto 3rem'
           }}></div>
@@ -1641,7 +1640,7 @@ export default function ContactPage() {
       {/* Cancellation Policy Section */}
       <section style={{
         padding: '4rem 0',
-        background: '#f8fafc'
+        background: 'var(--color-cream-warm)'
       }}>
         <div style={{
           maxWidth: '1000px',
@@ -1694,7 +1693,7 @@ export default function ContactPage() {
               </h3>
               <p style={{
                 fontSize: '0.95rem',
-                color: '#4a4a4a',
+                color: 'var(--color-text)',
                 lineHeight: '1.5',
                 margin: 0
               }}>
@@ -1731,7 +1730,7 @@ export default function ContactPage() {
               </h3>
               <p style={{
                 fontSize: '0.95rem',
-                color: '#4a4a4a',
+                color: 'var(--color-text)',
                 lineHeight: '1.5',
                 margin: 0
               }}>
@@ -1768,7 +1767,7 @@ export default function ContactPage() {
               </h3>
               <p style={{
                 fontSize: '0.95rem',
-                color: '#4a4a4a',
+                color: 'var(--color-text)',
                 lineHeight: '1.5',
                 margin: 0
               }}>
@@ -1798,7 +1797,7 @@ export default function ContactPage() {
             </h3>
             <p style={{
               fontSize: '0.95rem',
-              color: '#666',
+              color: 'var(--color-text-muted)',
               lineHeight: '1.6',
               margin: 0,
               textAlign: 'center'
@@ -1831,7 +1830,7 @@ export default function ContactPage() {
           <div style={{
             width: '80px',
             height: '3px',
-            background: 'linear-gradient(90deg, #000000 0%, #666666 100%)',
+            background: 'linear-gradient(90deg, #000000 0%, var(--color-text-muted) 100%)',
             borderRadius: '2px',
             margin: '0 auto 3rem'
           }}></div>
@@ -1960,25 +1959,25 @@ export default function ContactPage() {
         .booking-search-form input[type="date"]:not([value]):before {
           content: attr(placeholder);
           position: absolute;
-          color: #9ca3af;
+          color: var(--color-text-soft);
           pointer-events: none;
         }
 
         .booking-search-form input[type="tel"]::placeholder {
-          color: #9ca3af;
+          color: var(--color-text-soft);
           opacity: 1;
         }
 
         .booking-search-form input[type="tel"]::-webkit-input-placeholder {
-          color: #9ca3af;
+          color: var(--color-text-soft);
         }
 
         .booking-search-form input[type="tel"]:-ms-input-placeholder {
-          color: #9ca3af;
+          color: var(--color-text-soft);
         }
 
         .booking-search-form input[type="tel"]::-moz-placeholder {
-          color: #9ca3af;
+          color: var(--color-text-soft);
           opacity: 1;
         }
 
@@ -2024,7 +2023,7 @@ export default function ContactPage() {
 
           .booking-search-form > div {
             border-right: none !important;
-            border-bottom: 1px solid #e5e7eb !important;
+            border-bottom: 1px solid var(--color-border) !important;
             min-width: 100% !important;
           }
 

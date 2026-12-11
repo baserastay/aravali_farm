@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import ImageModal from '@/app/components/ImageModal'
-import AvailabilityCalendar from '@/app/components/AvailabilityCalendar'
 import { useContent } from '@/lib/useContent'
 import { phoneLinks, usePrimaryContact } from '@/lib/contactInfo'
 import { useDialog } from '@/app/components/useDialog'
@@ -18,7 +17,7 @@ interface PropertyDetailsProps {
 }
 
 // inline form messages (same look as the contact page's field errors)
-const errorText: React.CSSProperties = { color: '#dc2626', fontSize: '0.875rem', marginTop: '0.5rem', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }
+const errorText: React.CSSProperties = { color: '#dc2626', fontSize: '0.875rem', marginTop: '0.5rem', fontFamily: 'var(--font-body)' }
 
 interface Property {
   id: string
@@ -42,7 +41,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
 
   return (
     <div style={{
-      border: '1px solid #e5e7eb',
+      border: '1px solid var(--color-border)',
       borderRadius: '8px',
       overflow: 'hidden',
       transition: 'all 0.3s ease'
@@ -54,7 +53,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         style={{
           width: '100%',
           padding: '1rem 1.25rem',
-          background: isOpen ? '#f9fafb' : 'white',
+          background: isOpen ? 'var(--color-cream-warm)' : 'white',
           border: 'none',
           textAlign: 'left',
           cursor: 'pointer',
@@ -62,11 +61,11 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
           justifyContent: 'space-between',
           alignItems: 'center',
           transition: 'all 0.3s ease',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+          fontFamily: 'var(--font-body)'
         }}
         onMouseOver={(e) => {
           if (!isOpen) {
-            e.currentTarget.style.background = '#f9fafb'
+            e.currentTarget.style.background = 'var(--color-cream-warm)'
           }
         }}
         onMouseOut={(e) => {
@@ -78,7 +77,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         <span style={{
           fontSize: '1rem',
           fontWeight: '600',
-          color: '#1f2937',
+          color: 'var(--color-text)',
           flex: 1,
           paddingRight: '1rem'
         }}>
@@ -96,7 +95,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
           style={{
             transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
             transition: 'transform 0.3s ease',
-            color: '#6b7280',
+            color: 'var(--color-text-muted)',
             flexShrink: 0
           }}
         >
@@ -106,12 +105,12 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
       {isOpen && (
         <div style={{
           padding: '1rem 1.25rem',
-          background: '#f9fafb',
-          borderTop: '1px solid #e5e7eb',
+          background: 'var(--color-cream-warm)',
+          borderTop: '1px solid var(--color-border)',
           fontSize: '0.95rem',
           lineHeight: '1.6',
-          color: '#4b5563',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+          color: 'var(--color-text-muted)',
+          fontFamily: 'var(--font-body)',
           animation: 'fadeIn 0.3s ease'
         }}>
           {answer}
@@ -211,17 +210,17 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: '50%',
-            color: '#6b7280',
+            color: 'var(--color-text-muted)',
             transition: 'all 0.2s ease',
             zIndex: 10
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = '#f3f4f6'
-            e.currentTarget.style.color = '#1f2937'
+            e.currentTarget.style.backgroundColor = 'var(--color-cream-warm)'
+            e.currentTarget.style.color = 'var(--color-text)'
           }}
           onMouseOut={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent'
-            e.currentTarget.style.color = '#6b7280'
+            e.currentTarget.style.color = 'var(--color-text-muted)'
           }}
         >
           ✕
@@ -236,7 +235,7 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
             width: '60px',
             height: '60px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #2a5139 0%, #1f3d2b 100%)',
+            background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -251,8 +250,8 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
   textAlign: 'center',
   fontSize: '1.5rem',
   fontWeight: 'bold',
-  fontFamily: 'Inter, Arial, sans-serif',
-  color: '#1a202c',
+  fontFamily: 'var(--font-body)',
+  color: 'var(--color-text)',
   marginBottom: '0.25rem'
 }}>
   {contact?.successTitle ?? 'Message Sent Successfully!'}
@@ -260,10 +259,10 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 
 <p style={{
   textAlign: 'center',
-  color: '#4a5568',
+  color: 'var(--color-text-muted)',
   fontSize: '0.9rem',
   fontWeight: '300', // thin text
-  fontFamily: 'Inter, Arial, sans-serif',
+  fontFamily: 'var(--font-body)',
   marginBottom: '1.25rem'
 }}>
   {contact?.successMessage ?? "Thank you for contacting us! We'll get back to you soon."}
@@ -283,25 +282,25 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
               alignItems: 'center',
               gap: '0.75rem',
               padding: '0.75rem',
-              background: '#f8fafc',
+              background: 'var(--color-cream-warm)',
               borderRadius: '10px',
-              border: '1px solid #e5e7eb',
+              border: '1px solid var(--color-border)',
               flexWrap: 'wrap',
                 fontWeight: '300', // thin text
-  fontFamily: 'Inter, Arial, sans-serif',
+  fontFamily: 'var(--font-body)',
             }}>
               <div style={{
                 width: '35px',
                 height: '35px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #25D366 0%, #20BA5A 100%)',
+                background: 'linear-gradient(135deg, var(--color-whatsapp) 0%, var(--color-sage-dark) 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: '1rem',
                 flexShrink: 0,
                   fontWeight: '300', // thin text
-  fontFamily: 'Inter, Arial, sans-serif',
+  fontFamily: 'var(--font-body)',
               }}>
                 📱
               </div>
@@ -310,7 +309,7 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                 <p style={{
                   margin: 0,
                   fontSize: '0.875rem',
-                  color: '#374151',
+                  color: 'var(--color-text)',
                   fontWeight: '600',
                   whiteSpace: 'nowrap' // a phone number must never break in the middle
                 }}>
@@ -326,7 +325,7 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: 'linear-gradient(135deg, #25D366 0%, #20BA5A 100%)',
+                  background: 'linear-gradient(135deg, var(--color-whatsapp) 0%, var(--color-sage-dark) 100%)',
                   color: 'white',
                   padding: '0.5rem 1rem',
                   borderRadius: '8px',
@@ -361,7 +360,7 @@ function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
           style={{
             width: '100%',
             padding: '0.75rem 1.25rem',
-            background: 'linear-gradient(135deg, #2a5139 0%, #1f3d2b 100%)',
+            background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
             color: 'white',
             border: 'none',
             borderRadius: '8px',
@@ -575,13 +574,13 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
   }
 
   if (!property) {
-    const box: React.CSSProperties = { maxWidth: '520px', margin: '0 auto', padding: '4rem 1.25rem', textAlign: 'center', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', color: '#374151' }
-    const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: '44px', padding: '0 1.25rem', borderRadius: '8px', fontSize: '0.95rem', fontWeight: 600, textDecoration: 'none', cursor: 'pointer', border: '1px solid #111111', background: 'transparent', color: '#111111', fontFamily: 'inherit' }
+    const box: React.CSSProperties = { maxWidth: '520px', margin: '0 auto', padding: '4rem 1.25rem', textAlign: 'center', fontFamily: 'var(--font-body)', color: 'var(--color-text)' }
+    const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: '44px', padding: '0 1.25rem', borderRadius: '8px', fontSize: '0.95rem', fontWeight: 600, textDecoration: 'none', cursor: 'pointer', border: '1px solid var(--color-text)', background: 'transparent', color: 'var(--color-text)', fontFamily: 'inherit' }
     // 1) content loaded, but this property is not in it
     if (loaded) {
       return (
         <div style={box}>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#1f2937', marginBottom: '0.5rem' }}>Property not found</h2>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--color-text)', marginBottom: '0.5rem' }}>Property not found</h2>
           <p style={{ margin: '0 0 1.5rem', lineHeight: 1.6 }}>This stay is no longer listed. Have a look at our other properties.</p>
           <Link href="/" style={btn}>See all properties</Link>
         </div>
@@ -591,12 +590,12 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
     if (couldNotLoad) {
       return (
         <div style={box} role="alert">
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#1f2937', marginBottom: '0.5rem' }}>We couldn&apos;t load this right now</h2>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--color-text)', marginBottom: '0.5rem' }}>We couldn&apos;t load this right now</h2>
           <p style={{ margin: '0 0 1.5rem', lineHeight: 1.6 }}>Please check your connection and try again. You can also call or WhatsApp us and we will share the details.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
-            <button type="button" onClick={() => window.location.reload()} style={{ ...btn, background: '#111111', color: 'white' }}>Retry</button>
+            <button type="button" onClick={() => window.location.reload()} style={{ ...btn, background: 'var(--color-text)', color: 'white' }}>Retry</button>
             <a href={`tel:${contact.tel}`} style={btn}>Call {contact.display}</a>
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" style={{ ...btn, borderColor: '#15803d', color: '#15803d' }}>WhatsApp</a>
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" style={{ ...btn, borderColor: 'var(--color-sage-dark)', color: 'var(--color-sage-dark)' }}>WhatsApp</a>
           </div>
         </div>
       )
@@ -621,8 +620,8 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
         <h2 style={{
           fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
           fontWeight: '600',
-          color: '#111827',
-          fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+          color: 'var(--color-text)',
+          fontFamily: 'var(--font-body)'
         }}>
           Farm House details screen
         </h2>
@@ -640,24 +639,24 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             alignItems: 'center',
             gap: '0.3rem',
             background: 'transparent',
-            border: '1px solid #111111',
+            border: '1px solid var(--color-text)',
             borderRadius: '6px',
             padding: '0.4rem 0.8rem',
-            color: '#111111',
+            color: 'var(--color-text)',
             fontSize: '0.75rem',
             fontWeight: '500',
             cursor: 'pointer',
             transition: 'all 0.3s ease',
-            fontFamily: 'sans-serif'
+            fontFamily: 'var(--font-body)'
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.background = '#111111';
+            e.currentTarget.style.background = 'var(--color-text)';
             e.currentTarget.style.color = 'white';
             e.currentTarget.style.transform = 'translateX(-2px)';
           }}
           onMouseOut={(e) => {
             e.currentTarget.style.background = 'transparent';
-            e.currentTarget.style.color = '#111111';
+            e.currentTarget.style.color = 'var(--color-text)';
             e.currentTarget.style.transform = 'translateX(0)';
           }}
         >
@@ -686,9 +685,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
         <h1 style={{
           fontSize: 'clamp(1.5rem, 4vw, 2rem)',
           fontWeight: '700',
-          color: '#1f2937',
+          color: 'var(--color-text)',
           marginBottom: '0.75rem',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+          fontFamily: 'var(--font-body)',
           lineHeight: '1.2'
         }}>
           {property.title}{(() => { const k = stayTypesOf(content?.stayTypes)[stayKind(property)]; return k.showTag && (k.icon || k.one) ? <span style={{ display: 'inline-block', marginLeft: '0.45em', padding: '0.12em 0.6em', fontSize: '0.72em', fontWeight: 600, lineHeight: 1.5, color: k.color, background: k.soft, border: `1px solid ${k.color}33`, borderRadius: 999, whiteSpace: 'nowrap', verticalAlign: '0.12em' }}>{k.icon}{k.icon && k.one ? ' ' : ''}{k.one}</span> : null })()}
@@ -700,9 +699,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
           alignItems: 'center',
           gap: '0.5rem',
           marginBottom: '1.5rem',
-          color: '#6b7280',
+          color: 'var(--color-text-muted)',
           fontSize: '0.95rem',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+          fontFamily: 'var(--font-body)'
         }}>
           <svg
             width="16"
@@ -735,11 +734,11 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.5rem 1rem',
-            background: '#f3f4f6',
+            background: 'var(--color-cream-warm)',
             borderRadius: '8px',
             fontSize: '0.875rem',
-            color: '#374151',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+            color: 'var(--color-text)',
+            fontFamily: 'var(--font-body)'
           }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -754,11 +753,11 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.5rem 1rem',
-            background: '#f3f4f6',
+            background: 'var(--color-cream-warm)',
             borderRadius: '8px',
             fontSize: '0.875rem',
-            color: '#374151',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+            color: 'var(--color-text)',
+            fontFamily: 'var(--font-body)'
           }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -773,11 +772,11 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.5rem 1rem',
-            background: '#f3f4f6',
+            background: 'var(--color-cream-warm)',
             borderRadius: '8px',
             fontSize: '0.875rem',
-            color: '#374151',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+            color: 'var(--color-text)',
+            fontFamily: 'var(--font-body)'
           }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -794,11 +793,11 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               alignItems: 'center',
               gap: '0.5rem',
               padding: '0.5rem 1rem',
-              background: '#f3f4f6',
+              background: 'var(--color-cream-warm)',
               borderRadius: '8px',
               fontSize: '0.875rem',
-              color: '#374151',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              color: 'var(--color-text)',
+              fontFamily: 'var(--font-body)'
             }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"></path>
@@ -814,11 +813,11 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.5rem 1rem',
-            background: '#f3f4f6',
+            background: 'var(--color-cream-warm)',
             borderRadius: '8px',
             fontSize: '0.875rem',
-            color: '#374151',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+            color: 'var(--color-text)',
+            fontFamily: 'var(--font-body)'
           }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -835,12 +834,12 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.5rem 1rem',
-            background: '#dbeafe',
+            background: 'var(--color-cream-section)',
             borderRadius: '8px',
             fontSize: '0.875rem',
-            color: '#1e40af',
+            color: 'var(--color-sage-dark)',
             fontWeight: '600',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+            fontFamily: 'var(--font-body)'
           }}>
             {property.price}/night
           </div>}
@@ -871,7 +870,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               transition: 'transform 0.3s ease',
               borderRadius: '12px 0 0 12px',
               overflow: 'hidden',
-              background: property.noPhoto ? '#ffffff' : '#f8f8f8'
+              background: property.noPhoto ? '#ffffff' : 'var(--color-cream-warm)'
             }}
             onMouseOver={(e) => {
               e.currentTarget.style.transform = 'scale(1.02)'
@@ -911,7 +910,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   transition: 'transform 0.3s ease',
                   borderRadius: '0 12px 0 0',
                   overflow: 'hidden',
-                  background: '#f8f8f8'
+                  background: 'var(--color-cream-warm)'
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.transform = 'scale(1.02)'
@@ -945,7 +944,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   transition: 'transform 0.3s ease',
                   borderRadius: '0 0 12px 0',
                   overflow: 'hidden',
-                  background: '#f8f8f8'
+                  background: 'var(--color-cream-warm)'
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.transform = 'scale(1.02)'
@@ -1005,7 +1004,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                       bottom: '12px',
                       right: '12px',
                       background: 'white',
-                      color: '#333',
+                      color: 'var(--color-text)',
                       border: 'none',
                       padding: '0.5rem 1rem',
                       borderRadius: '6px',
@@ -1017,7 +1016,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                       zIndex: 20
                     }}
                     onMouseOver={(e) => {
-                      e.currentTarget.style.background = '#f0f0f0';
+                      e.currentTarget.style.background = 'var(--color-border)';
                       e.currentTarget.style.transform = 'scale(1.05)';
                       e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
                     }}
@@ -1055,7 +1054,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               transition: 'transform 0.3s ease',
               borderRadius: '12px 12px 0 0',
               overflow: 'hidden',
-              background: property.noPhoto ? '#ffffff' : '#f8f8f8',
+              background: property.noPhoto ? '#ffffff' : 'var(--color-cream-warm)',
               marginBottom: '0.75rem'
             }}
             onMouseOver={(e) => {
@@ -1095,7 +1094,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   transition: 'transform 0.3s ease',
                   borderRadius: '0 0 0 12px',
                   overflow: 'hidden',
-                  background: '#f8f8f8'
+                  background: 'var(--color-cream-warm)'
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.transform = 'scale(1.02)'
@@ -1128,7 +1127,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   transition: 'transform 0.3s ease',
                   borderRadius: '0 0 12px 0',
                   overflow: 'hidden',
-                  background: '#f8f8f8'
+                  background: 'var(--color-cream-warm)'
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.transform = 'scale(1.02)'
@@ -1188,7 +1187,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                       bottom: '8px',
                       right: '8px',
                       background: 'white',
-                      color: '#333',
+                      color: 'var(--color-text)',
                       border: 'none',
                       padding: '0.4rem 0.8rem',
                       borderRadius: '6px',
@@ -1200,7 +1199,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                       zIndex: 20
                     }}
                     onMouseOver={(e) => {
-                      e.currentTarget.style.background = '#f0f0f0';
+                      e.currentTarget.style.background = 'var(--color-border)';
                       e.currentTarget.style.transform = 'scale(1.05)';
                       e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
                     }}
@@ -1237,24 +1236,24 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             borderRadius: '12px',
             padding: '2rem',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
-            border: '1px solid #f0f0f0',
+            border: '1px solid var(--color-border)',
             marginBottom: '2rem'
           }}>
             <h2 style={{
               fontSize: '1.8rem',
-              color: '#333',
+              color: 'var(--color-text)',
               marginBottom: '1.5rem',
               fontWeight: '600',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              fontFamily: 'var(--font-body)'
             }}>
               About This Venue
             </h2>
             <p style={{
               fontSize: '1rem',
               lineHeight: '1.7',
-              color: '#666',
+              color: 'var(--color-text-muted)',
               marginBottom: 0,
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              fontFamily: 'var(--font-body)'
             }}>
               {property.description}
             </p>
@@ -1266,15 +1265,15 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             borderRadius: '12px',
             padding: '2rem',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
-            border: '1px solid #f0f0f0',
+            border: '1px solid var(--color-border)',
             marginBottom: '2rem'
           }}>
             <h2 style={{
               fontSize: '1.8rem',
-              color: '#333',
+              color: 'var(--color-text)',
               marginBottom: '1.5rem',
               fontWeight: '600',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              fontFamily: 'var(--font-body)'
             }}>
               Amenities & Features
             </h2>
@@ -1291,12 +1290,12 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                     alignItems: 'center',
                     gap: '0.75rem',
                     fontSize: '0.95rem',
-                    color: '#333',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    color: 'var(--color-text)',
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   <div style={{
-                    color: '#10B981',
+                    color: 'var(--color-sage)',
                     fontSize: '1.2rem'
                   }}>
                     ✓
@@ -1313,21 +1312,21 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             borderRadius: '12px',
             padding: '2rem',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
-            border: '1px solid #f0f0f0',
+            border: '1px solid var(--color-border)',
             marginBottom: '2rem'
           }}>
             <h2 style={{
               fontSize: '1.8rem',
-              color: '#333',
+              color: 'var(--color-text)',
               marginBottom: '1.5rem',
               fontWeight: '600',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              fontFamily: 'var(--font-body)'
             }}>
               House Rules
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {(property.houseRules ?? []).map((rule, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.95rem', color: '#666', lineHeight: 1.5, textTransform: 'none', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}>
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.95rem', color: 'var(--color-text-muted)', lineHeight: 1.5, textTransform: 'none', fontFamily: 'var(--font-body)' }}>
                   <div style={{ color: '#EF4444', fontSize: '1rem' }}>•</div>
                   {rule}
                 </div>
@@ -1335,20 +1334,19 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             </div>
           </div>
 
-          {/* Availability (left) + Google map (right); stacked on small screens */}
+          {/* Google map */}
           <div className="avail-map-row">
-            <AvailabilityCalendar bookedDates={property.bookedDates ?? []} months={2} fill />
-            <div style={{ background: 'white', borderRadius: '12px', padding: '2rem', boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)', border: '1px solid #f0f0f0', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', textTransform: 'none' }}>
-              <h2 style={{ fontSize: '1.8rem', color: '#333', margin: '0 0 0.5rem', fontWeight: 600, fontFamily: 'inherit' }}>Location</h2>
-              <p style={{ color: '#666', margin: '0 0 1rem', fontSize: '0.95rem' }}>📍 {property.location || 'Location on request'}</p>
+            <div style={{ background: 'white', borderRadius: '12px', padding: '2rem', boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)', border: '1px solid var(--color-border)', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', fontFamily: 'var(--font-body)', textTransform: 'none' }}>
+              <h2 style={{ fontSize: '1.8rem', color: 'var(--color-text)', margin: '0 0 0.5rem', fontWeight: 600, fontFamily: 'inherit' }}>Location</h2>
+              <p style={{ color: 'var(--color-text-muted)', margin: '0 0 1rem', fontSize: '0.95rem' }}>📍 {property.location || 'Location on request'}</p>
               {(property.mapQuery || property.location) ? (
                 <>
                   <iframe title="Map" src={`https://www.google.com/maps?q=${encodeURIComponent(property.mapQuery || property.location)}&output=embed`}
                     style={{ width: '100%', flex: 1, minHeight: 260, border: 0, borderRadius: 10 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
                   <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(property.mapQuery || property.location)}`} target="_blank" rel="noopener noreferrer"
-                    style={{ marginTop: 12, fontSize: '0.9rem', color: '#1a73e8', textDecoration: 'none', fontWeight: 500 }}>Open in Google Maps ↗</a>
+                    style={{ marginTop: 12, fontSize: '0.9rem', color: 'var(--color-sage)', textDecoration: 'none', fontWeight: 500 }}>Open in Google Maps ↗</a>
                 </>
-              ) : <div style={{ flex: 1, minHeight: 200, borderRadius: 10, background: '#f5f5f5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#999', fontSize: '0.9rem' }}>Map coming soon</div>}
+              ) : <div style={{ flex: 1, minHeight: 200, borderRadius: 10, background: 'var(--color-cream-warm)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-text-soft)', fontSize: '0.9rem' }}>Map coming soon</div>}
             </div>
           </div>
           <style>{`
@@ -1357,7 +1355,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               .pd-viewphotos { min-height: 40px !important; padding: 0 14px !important; font-size: 0.85rem !important; }
               #enquiry { scroll-margin-top: 16px; }
             }
-            .avail-map-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; margin-bottom: 2rem; align-items: stretch; }
+            .avail-map-row { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2rem; align-items: stretch; }
             @media (max-width: 900px) { .avail-map-row { grid-template-columns: 1fr; } }
           `}</style>
 
@@ -1368,15 +1366,15 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               borderRadius: '12px',
               padding: '2rem',
               boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
-              border: '1px solid #f0f0f0',
+              border: '1px solid var(--color-border)',
               marginBottom: '2rem'
             }}>
               <h2 style={{
                 fontSize: '1.8rem',
-                color: '#333',
+                color: 'var(--color-text)',
                 marginBottom: '1.5rem',
                 fontWeight: '600',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                fontFamily: 'var(--font-body)'
               }}>
                 Frequently Asked Questions
               </h2>
@@ -1394,15 +1392,15 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             borderRadius: '12px',
             padding: '2rem',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
-            border: '1px solid #f0f0f0',
+            border: '1px solid var(--color-border)',
             marginBottom: '2rem'
           }}>
             <h2 style={{
               fontSize: '1.8rem',
-              color: '#333',
+              color: 'var(--color-text)',
               marginBottom: '1.5rem',
               fontWeight: '600',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              fontFamily: 'var(--font-body)'
             }}>
            
             </h2>
@@ -1412,8 +1410,8 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                 alignItems: 'center',
                 gap: '0.75rem',
                 fontSize: '0.95rem',
-                color: '#666',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                color: 'var(--color-text-muted)',
+                fontFamily: 'var(--font-body)'
               }}>
                 <div style={{ color: '#EF4444', fontSize: '1rem' }}>📍</div>
                 Okhla Bird Sanctuary Metro Station
@@ -1423,8 +1421,8 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                 alignItems: 'center',
                 gap: '0.75rem',
                 fontSize: '0.95rem',
-                color: '#666',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                color: 'var(--color-text-muted)',
+                fontFamily: 'var(--font-body)'
               }}>
                 <div style={{ color: '#EF4444', fontSize: '1rem' }}>📍</div>
                 Advant Navis Business Park Noida Sector 137
@@ -1447,54 +1445,54 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             borderRadius: '12px',
             padding: '2rem',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
-            border: '1px solid #e0e0e0'
+            border: '1px solid var(--color-border)'
           }}>
             <h3 style={{
               fontSize: '1.5rem',
-              color: '#333',
+              color: 'var(--color-text)',
               marginBottom: '0.5rem',
               fontWeight: '600',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              fontFamily: 'var(--font-body)'
             }}>
               {content?.contact?.formTitle ?? 'Send Us a Message'}
             </h3>
             <p style={{
               fontSize: '0.9rem',
-              color: '#666',
+              color: 'var(--color-text-muted)',
               marginBottom: '1.5rem',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+              fontFamily: 'var(--font-body)'
             }}>
               {content?.contact?.formSubtitle ?? "We'd love to hear from you"}
             </p>
 
             {/* Selected Property Info */}
             <div style={{
-              background: '#f8f9fa',
+              background: 'var(--color-cream-warm)',
               padding: '1rem',
               borderRadius: '8px',
               marginBottom: '1.5rem'
             }}>
               <div style={{
                 fontSize: '0.8rem',
-                color: '#666',
+                color: 'var(--color-text-muted)',
                 marginBottom: '0.25rem',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                fontFamily: 'var(--font-body)'
               }}>
                 SELECTED
               </div>
               <div style={{
                 fontSize: '0.95rem',
                 fontWeight: '600',
-                color: '#333',
+                color: 'var(--color-text)',
                 marginBottom: '0.25rem',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                fontFamily: 'var(--font-body)'
               }}>
                 {property.title}
               </div>
               <div style={{
                 fontSize: '0.85rem',
-                color: '#666',
-                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                color: 'var(--color-text-muted)',
+                fontFamily: 'var(--font-body)'
               }}>
                 {property.location} • {kindLabel(property, content?.stayTypes)}
               </div>
@@ -1510,9 +1508,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Selected Property</label>
                 <input
                   id="enquiry-selectedProperty"
@@ -1524,12 +1522,12 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-                    background: '#f5f5f5',
-                    color: '#666',
+                    fontFamily: 'var(--font-body)',
+                    background: 'var(--color-cream-warm)',
+                    color: 'var(--color-text-muted)',
                     cursor: 'not-allowed'
                   }}
                 />
@@ -1540,9 +1538,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Full Name *</label>
                 <input
                   id="enquiry-fullName"
@@ -1557,10 +1555,10 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    fontFamily: 'var(--font-body)'
                   }}
                 />
                 {fieldErrors.fullName && (
@@ -1573,9 +1571,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Phone Number *</label>
                 <input
                   id="enquiry-phoneNumber"
@@ -1593,10 +1591,10 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    fontFamily: 'var(--font-body)'
                   }}
                 />
                 {fieldErrors.phoneNumber && (
@@ -1609,9 +1607,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Email Address *</label>
                 <input
                   id="enquiry-email"
@@ -1626,10 +1624,10 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    fontFamily: 'var(--font-body)'
                   }}
                 />
                 {fieldErrors.email && (
@@ -1642,9 +1640,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Number of Guests</label>
                 <select
                   id="enquiry-numberOfGuests"
@@ -1654,11 +1652,11 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
-                    color: inquiryForm.numberOfGuests ? '#333' : '#6b7280',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    color: inquiryForm.numberOfGuests ? 'var(--color-text)' : 'var(--color-text-muted)',
+                    fontFamily: 'var(--font-body)'
                   }}
                 >
                   <option value="">Select guests</option>
@@ -1671,9 +1669,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Check-in Date *</label>
                 <input
                   id="enquiry-checkInDate"
@@ -1689,10 +1687,10 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    fontFamily: 'var(--font-body)'
                   }}
                 />
                 {fieldErrors.checkInDate && (
@@ -1705,9 +1703,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Check-out Date *</label>
                 <input
                   id="enquiry-checkOutDate"
@@ -1723,10 +1721,10 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    fontFamily: 'var(--font-body)'
                   }}
                 />
                 {fieldErrors.checkOutDate && (
@@ -1744,9 +1742,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   display: 'block',
                   fontSize: '0.9rem',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'var(--color-text)',
                   marginBottom: '0.5rem',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}>Message</label>
                 <textarea
                   id="enquiry-message"
@@ -1758,12 +1756,12 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     width: '100%',
                     padding: '0.75rem',
-                    border: '1px solid #d0d0d0',
+                    border: '1px solid var(--color-border)',
                     borderRadius: '6px',
                     fontSize: '0.9rem',
                     resize: 'vertical',
                     minHeight: '80px',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    fontFamily: 'var(--font-body)'
                   }}
                 />
               </div>
@@ -1782,7 +1780,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                 disabled={isSubmitting}
                 style={{
                   width: '100%',
-                  background: isSubmitting ? '#a0aec0' : '#4A5568',
+                  background: isSubmitting ? 'var(--color-text-soft)' : 'var(--color-text-muted)',
                   color: 'white',
                   padding: '0.875rem 1.5rem',
                   borderRadius: '6px',
@@ -1791,13 +1789,13 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   fontWeight: '600',
                   cursor: isSubmitting ? 'not-allowed' : 'pointer',
                   transition: 'all 0.3s ease',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                  fontFamily: 'var(--font-body)'
                 }}
                 onMouseOver={(e) => {
-                  if (!isSubmitting) e.currentTarget.style.background = '#2D3748'
+                  if (!isSubmitting) e.currentTarget.style.background = 'var(--color-text)'
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.background = isSubmitting ? '#a0aec0' : '#4A5568'
+                  e.currentTarget.style.background = isSubmitting ? 'var(--color-text-soft)' : 'var(--color-text-muted)'
                 }}
               >
                 {isSubmitting ? 'Sending…' : (content?.contact?.buttonText ?? 'Send Us a Message')}

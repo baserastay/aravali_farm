@@ -8,7 +8,7 @@ export default function PartyPage() {
   return (
     <div style={{ 
       minHeight: '100vh', 
-      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+      fontFamily: 'var(--font-body)'
     }}>
       <Navigation />
       
@@ -87,7 +87,7 @@ export default function PartyPage() {
             fontWeight: '700',
             textAlign: 'center',
             marginBottom: '3rem',
-            color: '#1a202c'
+            color: 'var(--color-text)'
           }}>
             Why Choose Our Farmhouse for Party in Gurgaon?
           </h2>
@@ -109,7 +109,7 @@ export default function PartyPage() {
               width: '80px',
               height: '80px',
               margin: '0 auto 1.5rem',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
@@ -122,12 +122,12 @@ export default function PartyPage() {
               fontSize: '1.5rem',
               fontWeight: '600',
               marginBottom: '1rem',
-              color: '#1a202c'
+              color: 'var(--color-text)'
             }}>
               Spacious Venue
             </h3>
             <p style={{
-              color: '#4a5568',
+              color: 'var(--color-text-muted)',
               lineHeight: '1.7',
               fontSize: '1rem'
             }}>
@@ -146,7 +146,7 @@ export default function PartyPage() {
               width: '80px',
               height: '80px',
               margin: '0 auto 1.5rem',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
@@ -159,12 +159,12 @@ export default function PartyPage() {
               fontSize: '1.5rem',
               fontWeight: '600',
               marginBottom: '1rem',
-              color: '#1a202c'
+              color: 'var(--color-text)'
             }}>
               Private Pool
             </h3>
             <p style={{
-              color: '#4a5568',
+              color: 'var(--color-text-muted)',
               lineHeight: '1.7',
               fontSize: '1rem'
             }}>
@@ -183,7 +183,7 @@ export default function PartyPage() {
               width: '80px',
               height: '80px',
               margin: '0 auto 1.5rem',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
@@ -196,12 +196,12 @@ export default function PartyPage() {
               fontSize: '1.5rem',
               fontWeight: '600',
               marginBottom: '1rem',
-              color: '#1a202c'
+              color: 'var(--color-text)'
             }}>
               Music & Sound
             </h3>
             <p style={{
-              color: '#4a5568',
+              color: 'var(--color-text-muted)',
               lineHeight: '1.7',
               fontSize: '1rem'
             }}>
@@ -213,7 +213,7 @@ export default function PartyPage() {
 
       {/* Perfect For Section */}
       <section style={{
-        background: '#f8fafc',
+        background: 'var(--color-cream-warm)',
         padding: '4rem 1rem'
       }}>
         <div style={{
@@ -225,7 +225,7 @@ export default function PartyPage() {
             fontWeight: '700',
             textAlign: 'center',
             marginBottom: '3rem',
-            color: '#1a202c'
+            color: 'var(--color-text)'
           }}>
             Perfect for Every Celebration
           </h2>
@@ -264,12 +264,12 @@ export default function PartyPage() {
                   fontSize: '1.3rem',
                   fontWeight: '600',
                   marginBottom: '0.75rem',
-                  color: '#1a202c'
+                  color: 'var(--color-text)'
                 }}>
                   {item.title}
                 </h3>
                 <p style={{
-                  color: '#4a5568',
+                  color: 'var(--color-text-muted)',
                   lineHeight: '1.6',
                   fontSize: '0.95rem'
                 }}>
@@ -292,14 +292,14 @@ export default function PartyPage() {
           fontWeight: '700',
           textAlign: 'center',
           marginBottom: '1rem',
-          color: '#1a202c'
+          color: 'var(--color-text)'
         }}>
           Features That Make Us the Best Farmhouse for Party in Gurgaon
         </h2>
         <div style={{
           width: '100px',
           height: '4px',
-          background: 'linear-gradient(90deg, #667eea 0%, #764ba2 100%)',
+          background: 'linear-gradient(90deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
           margin: '0 auto 3rem',
           borderRadius: '2px'
         }}></div>
@@ -328,24 +328,24 @@ export default function PartyPage() {
               alignItems: 'center',
               gap: '1rem',
               padding: '1rem',
-              background: '#f8fafc',
+              background: 'var(--color-cream-warm)',
               borderRadius: '8px',
               transition: 'all 0.3s ease'
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.background = '#edf2f7';
+              e.currentTarget.style.background = 'var(--color-cream-warm)';
               e.currentTarget.style.transform = 'translateX(5px)';
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.background = '#f8fafc';
+              e.currentTarget.style.background = 'var(--color-cream-warm)';
               e.currentTarget.style.transform = 'translateX(0)';
             }}>
               <div style={{
-                color: '#10b981',
+                color: 'var(--color-sage)',
                 fontSize: '1.5rem',
                 fontWeight: 'bold'
               }}>✓</div>
-              <span style={{ fontSize: '1rem', color: '#2d3748' }}>{feature}</span>
+              <span style={{ fontSize: '1rem', color: 'var(--color-text)' }}>{feature}</span>
             </div>
           ))}
         </div>
@@ -353,7 +353,7 @@ export default function PartyPage() {
 
       {/* FAQ Section */}
       <section style={{
-        background: '#f8fafc',
+        background: 'var(--color-cream-warm)',
         padding: '4rem 1rem'
       }}>
         <div style={{
@@ -365,7 +365,7 @@ export default function PartyPage() {
             fontWeight: '700',
             textAlign: 'center',
             marginBottom: '3rem',
-            color: '#1a202c'
+            color: 'var(--color-text)'
           }}>
             Frequently Asked Questions
           </h2>
@@ -410,12 +410,12 @@ export default function PartyPage() {
                   fontSize: '1.2rem',
                   fontWeight: '600',
                   marginBottom: '0.75rem',
-                  color: '#1a202c'
+                  color: 'var(--color-text)'
                 }}>
                   {faq.q}
                 </h3>
                 <p style={{
-                  color: '#4a5568',
+                  color: 'var(--color-text-muted)',
                   lineHeight: '1.7',
                   fontSize: '1rem',
                   margin: 0
@@ -430,7 +430,7 @@ export default function PartyPage() {
 
       {/* CTA Section */}
       <section style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        background: 'linear-gradient(135deg, var(--color-sage) 0%, var(--color-sage-dark) 100%)',
         padding: '5rem 1rem',
         textAlign: 'center',
         color: 'white'
@@ -459,7 +459,7 @@ export default function PartyPage() {
           <Link href="/contact">
             <button style={{
               background: 'white',
-              color: '#667eea',
+              color: 'var(--color-sage)',
               padding: '1rem 2.5rem',
               borderRadius: '8px',
               fontSize: '1.1rem',
@@ -494,7 +494,7 @@ export default function PartyPage() {
             }}
             onMouseOver={(e) => {
               e.currentTarget.style.background = 'white';
-              e.currentTarget.style.color = '#667eea';
+              e.currentTarget.style.color = 'var(--color-sage)';
             }}
             onMouseOut={(e) => {
               e.currentTarget.style.background = 'transparent';

@@ -18,8 +18,7 @@ const Navigationforgallery = ({}: NavigationProps) => {
 
   const navLinkStyle = (): React.CSSProperties => ({
     fontSize: '0.875rem',
-    fontFamily:
-      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    fontFamily: 'var(--font-body)',
     fontWeight: '500',
     color: 'white',
     textDecoration: 'none',
@@ -91,8 +90,7 @@ const Navigationforgallery = ({}: NavigationProps) => {
                 href={item.href}
                 style={{
                   fontSize: '0.875rem',
-                  fontFamily:
-                    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                  fontFamily: 'var(--font-body)',
                   fontWeight: '500',
                   color: 'white',
                   textDecoration: 'none',
@@ -109,7 +107,7 @@ const Navigationforgallery = ({}: NavigationProps) => {
                   const target = e.target as HTMLAnchorElement
                   target.style.background = 'white'
                   target.style.border = '1px solid white'
-                  target.style.color = '#111111'
+                  target.style.color = 'var(--color-text)'
                   target.style.transform = 'translateY(-1px)'
                 }}
                 onMouseOut={(e) => {
@@ -193,10 +191,9 @@ const Navigationforgallery = ({}: NavigationProps) => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 style={{
                   fontSize: '0.7rem',
-                  fontFamily:
-                    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                  fontFamily: 'var(--font-body)',
                   fontWeight: '500',
-                  color: '#111111',
+                  color: 'var(--color-text)',
                   textDecoration: 'none',
                   padding: '0.4rem 0.8rem',
                   borderRadius: '6px',
@@ -207,12 +204,12 @@ const Navigationforgallery = ({}: NavigationProps) => {
                 onMouseOver={(e) => {
                   const target = e.target as HTMLAnchorElement
                   target.style.background = 'rgba(17, 17, 17, 0.05)'
-                  target.style.color = '#111111'
+                  target.style.color = 'var(--color-text)'
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLAnchorElement
                   target.style.background = 'transparent'
-                  target.style.color = '#111111'
+                  target.style.color = 'var(--color-text)'
                 }}
               >
                 {item.name}

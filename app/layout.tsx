@@ -1,4 +1,5 @@
 import './globals.css'
+import ScrollAnimations from './components/ScrollAnimations'
 import localFont from 'next/font/local'
 
 const inter = localFont({
@@ -130,7 +131,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
         {/* Google tag (gtag.js) */}
         <script
           async
@@ -151,7 +152,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}><ScrollAnimations />{children}</body>
     </html>
   )
 }
