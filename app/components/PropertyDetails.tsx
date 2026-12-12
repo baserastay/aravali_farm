@@ -11,7 +11,7 @@ import { kindLabel, stayKind, stayTypesOf } from '@/lib/propertyTypes'
 import { saveEnquiry, sendEnquiryEmail, validPhone, todayKey } from '@/lib/saveEnquiry'
 import { stayNights, NO_PHOTO } from '@/lib/stay'
 import { srcSetOf } from '@/lib/photos'
-import { GUEST_OPTIONS, guestLabel } from '@/lib/guestOptions'
+import { GUEST_OPTIONS, guestLabel, MAX_GUESTS_NOTE } from '@/lib/guestOptions'
 
 interface PropertyDetailsProps {
   propertyId: string
@@ -798,7 +798,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
               <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
             </svg>
-            {property.guests ?? '12-25 Guests'}
+            {property.guests ?? 'Up to 20 Guests'}
           </div>
 
           {/* Price Tag (only when a price is set) */}
@@ -1651,6 +1651,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   <option value="">Select guests</option>
                   {GUEST_OPTIONS.map(g => <option key={g} value={g}>{guestLabel(g)}</option>)}
                 </select>
+                <p className="field-note">{MAX_GUESTS_NOTE}</p>
               </div>
 
               <div>

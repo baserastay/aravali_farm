@@ -372,3 +372,14 @@ html.no-anim *, html.no-anim *::before, html.no-anim *::after {
 html.no-anim .reveal { opacity: 1 !important; }
 /* Keep the loading spinner turning: it is a status signal, not decoration */
 html.no-anim [style*="spin 1s"] { animation: spin 1s linear infinite !important; }
+
+/* Small helper notes under form fields: always plain body text */
+.field-note {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0.4rem 0 0;
+}

@@ -4,6 +4,7 @@ import HeroBackdrop from '@/app/components/HeroBackdrop'
 import React, { useState } from 'react'
 import Navigation from '@/app/components/Navigation'
 import Footer from '@/app/components/Footer'
+import { GUEST_OPTIONS, guestLabel, MAX_GUESTS_NOTE } from '@/lib/guestOptions'
 // Success Modal Component
 function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const phoneNumbers = [
@@ -977,15 +978,7 @@ export default function ContactPage() {
                   }}
                 >
                   <option value="" disabled style={{ color: 'var(--color-text-soft)' }}>Select guests</option>
-                  <option value="1-5">1-5</option>
-                  <option value="6-8">6-8</option>
-                  <option value="9-12">9-12</option>
-                  <option value="13-17">13-17</option>
-                  <option value="18-25">18-25</option>
-                  <option value="25-30">25-30</option>
-                  <option value="30+">30+</option>
-                  <option value="50+">50+</option>
-                  <option value="100+">100+</option>
+                  {GUEST_OPTIONS.map(g => <option key={g} value={g}>{guestLabel(g)}</option>)}
                 </select>
                 <span style={{
                   position: 'absolute',
@@ -1354,16 +1347,9 @@ export default function ContactPage() {
                     }}
                   >
                     <option value="">Select guests</option>
-                    <option value="1-5">1-5</option>
-                    <option value="6-8">6-8</option>
-                    <option value="9-12">9-12</option>
-                    <option value="13-17">13-17</option>
-                    <option value="18-25">18-25</option>
-                    <option value="25-30">25-30</option>
-                    <option value="30+">30+</option>
-                    <option value="50+">50+</option>
-                    <option value="100+">100+</option>
+                  {GUEST_OPTIONS.map(g => <option key={g} value={g}>{guestLabel(g)}</option>)}
                   </select>
+                  <p className="field-note">{MAX_GUESTS_NOTE}</p>
                 </div>
               </div>
 
@@ -1615,7 +1601,7 @@ export default function ContactPage() {
               },
               {
                 question: "What is the maximum number of guests allowed?",
-                answer: "Our farmhouse has a sleeping capacity of up to 15 guests Comfortably. We provide all essentials, including blankets, bed sheets, and pillows. However, 40–50 guests can still enjoy their time at the farmhouse. Please contact us to discuss special arrangements and availability.."
+                answer: "A maximum of 20 guests is allowed at the property. It sleeps up to 15 guests comfortably, and we provide all essentials, including blankets, bed sheets and pillows."
               },
                      {
                 question: "What amenities are included in the farmhouse?",

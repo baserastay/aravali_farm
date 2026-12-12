@@ -24,6 +24,7 @@ const HOUSE_RULES = [
   'Music allowed at a moderate volume; keep it low after 10 PM',
   'No smoking inside the rooms',
   'Guests are responsible for any damage to the property',
+  'Maximum 20 guests allowed at this property',
   'Only the number of guests confirmed at booking are allowed',
 ]
 
