@@ -21,7 +21,7 @@ export const metadata = {
     url: 'https://aravalifarm.com',
     images: [
       {
-        url: '/Images/Aravali Farm Images/Pool-1.png',
+        url: 'https://aravalifarm.com/photos/pool-1280.webp',
         width: 1200,
         height: 630,
         alt: 'Luxury Farmhouse in Gurgaon with Private Pool',
@@ -32,7 +32,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Luxury Farmhouse in Gurgaon | Private Pool & Party Venue',
     description: 'Book premium farmhouses in Gurgaon, Delhi NCR for pool parties, weddings, and weekend stays.',
-    images: ['/Images/Aravali Farm Images/Pool-1.png'],
+    images: ['https://aravalifarm.com/photos/pool-1280.webp'],
   },
   alternates: {
     canonical: 'https://aravalifarm.com',
@@ -49,7 +49,7 @@ export default function RootLayout({
     '@type': ['LodgingBusiness', 'EventVenue', 'Hotel'],
     name: 'Aravali Farm - Luxury Farmhouse in Gurgaon',
     description: 'Premium luxury farmhouse in Gurgaon, Delhi NCR with private pool, lush lawns, and modern amenities. Perfect for farmhouse for party in Gurgaon, farmhouse for wedding in Gurgaon, farmhouse for birthday party in Gurgaon, and weekend stays near Delhi.',
-    image: 'https://aravalifarm.com/Images/Aravali Farm Images/Pool-1.png',
+    image: 'https://aravalifarm.com/photos/pool-1280.webp',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Aravali Farm',

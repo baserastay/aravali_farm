@@ -10,6 +10,7 @@ import { PlatformBadges } from '@/lib/platforms'
 import { kindLabel, stayKind, stayTypesOf } from '@/lib/propertyTypes'
 import { saveEnquiry, sendEnquiryEmail, validPhone, todayKey } from '@/lib/saveEnquiry'
 import { stayNights, NO_PHOTO } from '@/lib/stay'
+import { srcSetOf } from '@/lib/photos'
 import { GUEST_OPTIONS, guestLabel } from '@/lib/guestOptions'
 
 interface PropertyDetailsProps {
@@ -853,6 +854,8 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
           >
             <img
               src={property.images[0]}
+              srcSet={srcSetOf(property.images[0])}
+              sizes="(max-width: 768px) 100vw, 60vw"
               alt="Main property image"
               style={{
                 width: '100%',
@@ -893,6 +896,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               >
                 <img
                   src={property.images[1]}
+                  srcSet={srcSetOf(property.images[1])}
+                  sizes="(max-width: 768px) 50vw, 30vw"
+                  loading="lazy"
                   alt="Property image 2"
                   style={{
                     width: '100%',
@@ -927,6 +933,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               >
                 <img
                   src={property.images[2]}
+                  srcSet={srcSetOf(property.images[2])}
+                  sizes="(max-width: 768px) 50vw, 30vw"
+                  loading="lazy"
                   alt="Property image 3"
                   style={{
                     width: '100%',
@@ -1038,6 +1047,8 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
           >
             <img
               src={property.images[0]}
+              srcSet={srcSetOf(property.images[0])}
+              sizes="(max-width: 768px) 100vw, 60vw"
               alt="Main property image"
               style={{
                 width: '100%',
@@ -1077,6 +1088,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               >
                 <img
                   src={property.images[1]}
+                  srcSet={srcSetOf(property.images[1])}
+                  sizes="(max-width: 768px) 50vw, 30vw"
+                  loading="lazy"
                   alt="Property image 2"
                   style={{
                     width: '100%',
@@ -1110,6 +1124,9 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               >
                 <img
                   src={property.images[2]}
+                  srcSet={srcSetOf(property.images[2])}
+                  sizes="(max-width: 768px) 50vw, 30vw"
+                  loading="lazy"
                   alt="Property image 3"
                   style={{
                     width: '100%',

@@ -7,7 +7,8 @@
     "build": "next build && rm -rf dist && mv out dist",
     "start": "next start",
     "lint": "next lint",
-    "export": "next export"
+    "export": "next export",
+    "photos": "node scripts/build-photos.mjs"
   },
   "dependencies": {
     "next": "14.0.0",
@@ -22,8 +23,8 @@
     "eslint": "^8",
     "eslint-config-next": "14.0.0",
     "postcss": "^8.4.31",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.15",
     "typescript": "^5"
   }
-  
 }

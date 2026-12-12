@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import PropertyDetails from '@/app/components/PropertyDetails'
 import Footer from '@/app/components/Footer'
 import { properties } from '@/app/data/properties'
+import { NO_PHOTO } from '@/lib/stay'
 
 type Props = { params: { id: string } }
 
@@ -17,7 +18,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!p) return { title: 'Property not found | Aravali Farm', robots: { index: false } }
   const title = `${p.title} | Aravali Farm`
   const description = p.description.replace(/\s+/g, ' ').trim().slice(0, 160)
-  return { title, description, alternates: { canonical: `https://aravalifarm.com/property/${p.id}` }, openGraph: { title, description, images: [p.coverImage || p.images[0]] } }
+  return { title, description, alternates: { canonical: `https://aravalifarm.com/property/${p.id}` }, openGraph: { title, description, images: [p.coverImage || p.images[0] || NO_PHOTO] } }
 }
 
 export default function PropertyPage({ params }: Props) {

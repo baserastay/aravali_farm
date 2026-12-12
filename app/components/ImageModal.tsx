@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useDialog } from '@/app/components/useDialog'
+import { srcSetOf } from '@/lib/photos'
 
 interface ImageModalProps {
   imageSrc: string
@@ -197,6 +198,8 @@ const ImageModal = ({ imageSrc, onClose, onNext, onPrev, currentIndex, totalImag
       >
         <img
           src={imageSrc}
+          srcSet={srcSetOf(imageSrc)}
+          sizes="100vw"
           alt="Full size view"
           onLoad={() => setImageLoaded(true)}
           style={{

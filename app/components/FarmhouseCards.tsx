@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { properties, PHONE, WHATSAPP } from '@/app/data/properties'
+import { NO_PHOTO } from '@/lib/stay'
+import { srcSetOf } from '@/lib/photos'
 
 
 function Gallery({ images, name }: { images: string[]; name: string }) {
@@ -37,9 +39,13 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
   return (
     <div className="fh-gallery">
       <div className="fh-main" {...swipe} onClick={() => setOpen(true)}>
-        {images.map((src, idx) => (
-          <img key={src} src={src} alt={`${name} photo ${idx + 1}`} className={idx === i ? 'on' : ''} loading={idx ? 'lazy' : 'eager'} />
-        ))}
+        {images.map((src, idx) => {
+          // Only the current photo and its neighbours are in the page, so the other photos are not downloaded until needed
+          const d = Math.abs(idx - i), near = d <= 1 || d === images.length - 1
+          return near ? (
+            <img key={src} src={src} srcSet={srcSetOf(src)} sizes="(max-width: 900px) 100vw, 50vw" alt={`${name} photo ${idx + 1}`} className={(idx === i ? 'on' : '') + (src === NO_PHOTO ? ' nophoto' : '')} loading={idx === i ? 'eager' : 'lazy'} decoding="async" />
+          ) : null
+        })}
         <button className="fh-arrow l" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); go(-1) }}>‹</button>
         <button className="fh-arrow r" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); go(1) }}>›</button>
         <span className="fh-zoom" aria-hidden>⤢</span>
@@ -47,8 +53,8 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
       </div>
       <div className="fh-thumbs">
         {images.map((src, idx) => (
-          <button key={src} className={idx === i ? 'on' : ''} onClick={() => setI(idx)} aria-label={`Show photo ${idx + 1}`}>
-            <img src={src} alt="" loading="lazy" />
+          <button key={src} className={idx === i ? 'on' : ''} onClick={() => setI(idx)} ref={idx === i ? (el) => { const row = el?.parentElement; if (el && row) { const a = el.getBoundingClientRect(), b = row.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) row.scrollLeft += a.left - b.left } } : undefined} aria-label={`Show photo ${idx + 1}`}>
+            <img src={src.replace(/-\d+\.webp$/, '-640.webp')} alt="" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -56,7 +62,7 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
       {open && (
         <div className="fh-lb" role="dialog" aria-modal="true" aria-label={`${name} photos`} onClick={() => setOpen(false)} {...swipe}>
           <button className="fh-lb-close" aria-label="Close" onClick={() => setOpen(false)}>✕</button>
-          <img src={images[i]} alt={`${name} photo ${i + 1}`} onClick={(e) => e.stopPropagation()} />
+          <img src={images[i]} srcSet={srcSetOf(images[i])} sizes="100vw" alt={`${name} photo ${i + 1}`} onClick={(e) => e.stopPropagation()} />
           <button className="fh-arrow l" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); go(-1) }}>‹</button>
           <button className="fh-arrow r" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); go(1) }}>›</button>
           <span className="fh-lb-count">{i + 1} / {images.length}</span>
@@ -78,7 +84,7 @@ export default function FarmhouseCards({ title }: { title?: string }) {
       <section className="fh-list">
         {properties.map((p, idx) => (
           <article key={p.id} className={`fh-card ${idx % 2 ? 'rev' : ''}`}>
-            <Gallery images={p.images} name={`${p.name} ${p.location}`} />
+            <Gallery images={p.images.length ? p.images : [NO_PHOTO]} name={`${p.name} ${p.location}`} />
 
             <div className="fh-info">
               <p className="fh-loc">📍 {p.location}</p>
@@ -121,7 +127,7 @@ export default function FarmhouseCards({ title }: { title?: string }) {
         .fh { font-family: var(--font-body); background: radial-gradient(ellipse at 15% 0%, rgba(232,199,122,.18), transparent 50%), radial-gradient(ellipse at 90% 60%, rgba(46,133,64,.10), transparent 55%), linear-gradient(180deg, var(--color-cream-section) 0%, var(--color-cream-warm) 100%); color: var(--color-text); min-height: 100vh; }
         .fh-hero {
           background: linear-gradient(rgba(30, 36, 31, 0.6), rgba(30, 36, 31, 0.75)),
-            url('/Images/Aravali Farm Images/Property-1.png') center/cover;
+            url('/photos/living-room-1920.webp') center/cover;
           color: #fff; text-align: center; padding: 9rem 1.25rem 4.5rem;
         }
         .fh-eyebrow { letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; opacity: 0.85; margin: 0 0 0.75rem; }
@@ -130,17 +136,18 @@ export default function FarmhouseCards({ title }: { title?: string }) {
 
         .fh-list { max-width: 1200px; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; display: grid; gap: 3.5rem; }
         .fh-card {
-          display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: start;
+          display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: start;
           background: var(--color-card); border: 1px solid var(--color-border); border-radius: 20px;
           padding: 1.5rem; box-shadow: 0 10px 40px rgba(45, 42, 38, 0.06);
         }
-        .fh-card.rev { grid-template-columns: 1fr 1.15fr; }
+        .fh-card.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
         .fh-card.rev .fh-gallery { order: 2; }
 
         .fh-gallery { min-width: 0; }
         .fh-main { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--color-border); touch-action: pan-y; }
         .fh-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
         .fh-main img.on { opacity: 1; }
+        .fh-main img.nophoto { object-fit: contain; padding: 12%; background: var(--color-sage-dark); }
         .fh-arrow {
           position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
           border: none; background: rgba(255, 255, 255, 0.9); color: var(--color-text); font-size: 1.6rem; line-height: 1;
@@ -161,7 +168,8 @@ export default function FarmhouseCards({ title }: { title?: string }) {
           .fh-lb { padding: 3.5rem 0.5rem; }
           .fh-lb .fh-arrow { width: 40px; height: 40px; font-size: 1.6rem; top: auto; bottom: 10px; transform: none; }
         }
-        .fh-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-top: 0.6rem; }
+        .fh-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2.5rem) / 6); gap: 0.5rem; margin-top: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 4px; }
+        .fh-thumbs button { scroll-snap-align: start; }
         .fh-thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; aspect-ratio: 1; background: none; opacity: 0.65; transition: all 0.2s; }
         .fh-thumbs button.on { border-color: var(--color-accent); opacity: 1; }
         .fh-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -190,7 +198,7 @@ export default function FarmhouseCards({ title }: { title?: string }) {
         .fh-cta .call:hover { background: var(--color-text); color: #fff; }
 
         @media (max-width: 900px) {
-          .fh-card, .fh-card.rev { grid-template-columns: 1fr; gap: 1.25rem; padding: 0.9rem; border-radius: 16px; }
+          .fh-card, .fh-card.rev { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 0.9rem; border-radius: 16px; }
           .fh-card.rev .fh-gallery { order: 0; }
           .fh-info, .fh-card.rev .fh-info { padding: 0 0.35rem 0.4rem; }
         }

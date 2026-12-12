@@ -1,20 +1,18 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { photo } from '@/lib/photos'
 
 const Slideshow = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
 
-  // Use your images from the public folder with SEO-optimized alt tags
   const slides = [
-    { image: '/Images/Aravali Farm Images/Property-1.png', alt: 'Luxury Farmhouse in Gurgaon with Private Pool and Lush Green Lawn' },
-    { image: '/Images/Aravali Farm Images/property-2.jpg', alt: 'Farmhouse for Party in Gurgaon - Premium Venue for Celebrations' },
-    { image: '/Images/Aravali Farm Images/Born_FIre-1.png', alt: 'Farmhouse with Bonfire Setup in Delhi NCR - Perfect for Evening Gatherings' },
-    { image: '/Images/Aravali Farm Images/Graden-1.png', alt: 'Farmhouse with Garden in Gurgaon - Beautiful Outdoor Space for Events' },
-    { image: '/Images/Aravali Farm Images/Pool-1.png', alt: 'Farmhouse with Pool in Gurgaon - Private Swimming Pool for Pool Parties' },
-    { image: '/Images/Aravali Farm Images/Living Room 2.jpg', alt: 'Luxury Farmhouse Living Room in Gurgaon - Modern and Comfortable' },
-    { image: '/Images/Aravali Farm Images/Serprate_Sitting_Area-1.png ', alt: 'Farmhouse Sitting Area in Gurgaon - Spacious Indoor Space' },
-    
+    { key: 'POOL.png', alt: 'Luxury Farmhouse in Gurgaon with Private Pool' },
+    { key: 'ENTRANCE.png', alt: 'Aravali Farm entrance' },
+    { key: 'GARDEN3-NIGHT.png', alt: 'Farmhouse garden lit up at night' },
+    { key: 'LIVING-ROOM.png', alt: 'Farmhouse living room' },
+    { key: 'POOL2-NIGHT.png', alt: 'Private pool at night' },
+    { key: 'ROOM-A.png', alt: 'Farmhouse bedroom' },
   ]
 
   useEffect(() => {
@@ -31,7 +29,9 @@ const Slideshow = () => {
           key={index}
           className={`slide ${index === currentSlide ? 'active' : ''}`}
           style={{
-            backgroundImage: `url('${slide.image}')`,
+            // Only the current and next slide load their photo
+            backgroundImage: index === currentSlide || index === (currentSlide + 1) % slides.length ? `url('${photo(slide.key, 1920)}')` : 'none',
+            backgroundColor: 'var(--color-sage-dark)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             position: 'absolute',
@@ -254,8 +254,9 @@ const Slideshow = () => {
         }
         
         @media (max-width: 768px) {
+          .slideshow-container { height: 68svh !important; }
           div[style*="height: 100vh"] {
-            height: 100vh !important;
+            height: 68svh !important;
           }
           
           div[style*="marginTop: 0"] {
@@ -285,7 +286,7 @@ const Slideshow = () => {
         
         @media (max-width: 480px) {
           div[style*="height: 100vh"] {
-            height: 100vh !important;
+            height: 68svh !important;
           }
           
           div[style*="marginTop: 0"] {

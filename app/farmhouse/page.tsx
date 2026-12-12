@@ -31,7 +31,7 @@ export default function FarmhousePage() {
           background:
             radial-gradient(ellipse at center, rgba(20, 28, 20, 0.55) 0%, rgba(20, 28, 20, 0.25) 70%),
             linear-gradient(180deg, rgba(29, 38, 28, 0.6) 0%, rgba(29, 38, 28, 0.5) 50%, rgba(29, 38, 28, 0.9) 100%),
-            url('/Images/Aravali Farm Images/Pool-1.png') center 60% / cover no-repeat;
+            url('/photos/pool-1920.webp') center 60% / cover no-repeat;
         }
         .fhp-content { position: relative; z-index: 10; text-align: center; color: #fff; padding: 140px 1.25rem 70px; max-width: 760px; }
         .fhp-eyebrow { font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600; color: #fff; opacity: 0.9; margin: 0 0 1rem; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }

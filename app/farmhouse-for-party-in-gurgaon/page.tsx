@@ -15,6 +15,10 @@ export default function PartyPage() {
       {/* Hero Section */}
       <section style={{
         padding: '6rem 2rem 4rem',
+        background: 'var(--color-sage-dark)',
+        backgroundImage: 'url("/photos/pool2-night-1920.webp")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
         textAlign: 'center',
         color: 'white',
         position: 'relative',
@@ -24,20 +28,6 @@ export default function PartyPage() {
         alignItems: 'center',
         justifyContent: 'center'
       }}>
-        {/* Image Background */}
-        <img 
-          src="/Images/Aravali Farm Images/Pool-1.png"
-          alt="Farmhouse for Party in Gurgaon with Private Pool - Premium Party Venue"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            zIndex: 0
-          }}
-        />
         {/* Dark overlay for better text visibility */}
         <div style={{
           position: 'absolute',
