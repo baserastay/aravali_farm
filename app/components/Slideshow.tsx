@@ -7,11 +7,12 @@ const Slideshow = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   const slides = [
-    { key: 'gurgaon-01.jpg', alt: 'Aravali Farm Gurgaon with private pool' },
-    { key: 'gurgaon-02.jpg', alt: 'Aravali Farm Gurgaon' },
-    { key: 'noida-01.jpg', alt: 'Aravali Farm Noida' },
-    { key: 'gurgaon-03.jpg', alt: 'Aravali Farm Gurgaon' },
-    { key: 'noida-02.jpg', alt: 'Aravali Farm Noida' },
+    // Outdoor shots whose subject stays in frame on a tall phone screen; pos = focus point for the crop
+    { key: 'gurgaon-01.jpg', alt: 'Private pool at Aravali Farm Gurgaon, lit up at night', pos: '45% 60%' },
+    { key: 'gurgaon-14.jpg', alt: 'Swimming pool and lawn at Aravali Farm Gurgaon', pos: '40% 60%' },
+    { key: 'noida-01.jpg', alt: 'Private pool at Aravali Farm Noida', pos: '50% 60%' },
+    { key: 'gurgaon-15.jpg', alt: 'Farmhouse garden lit up at night', pos: '55% 55%' },
+    { key: 'noida-14.jpg', alt: 'Pool and cottage at Aravali Farm Noida', pos: '45% 55%' },
   ]
 
   useEffect(() => {
@@ -40,16 +41,28 @@ const Slideshow = () => {
         >
           {/* Only the current and next slide load their photo; the browser picks 640/1280/1920 for the screen */}
           {(index === currentSlide || index === (currentSlide + 1) % slides.length) && (
-            <img
-              src={photo(slide.key, 1280)}
-              srcSet={srcSetOf(photo(slide.key, 1280))}
-              sizes="100vw"
-              alt={slide.alt}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' : 'low'}
-              decoding="async"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
-            />
+            <>
+              {/* Phones: blurred copy of the same photo fills the screen behind the full, uncropped photo */}
+              <img
+                className="hero-backdrop"
+                src={photo(slide.key, 640)}
+                alt=""
+                aria-hidden="true"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <img
+                className="hero-img"
+                src={photo(slide.key, 1280)}
+                srcSet={srcSetOf(photo(slide.key, 1280))}
+                sizes="100vw"
+                alt={slide.alt}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'low'}
+                decoding="async"
+                style={{ objectPosition: slide.pos }}
+              />
+            </>
           )}
           <div style={{
             position: 'absolute',

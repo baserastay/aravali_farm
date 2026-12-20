@@ -114,7 +114,7 @@ export default function FarmhouseCards({ title }: { title?: string }) {
         .fh { font-family: var(--font-body); background: radial-gradient(ellipse at 15% 0%, rgba(232,199,122,.18), transparent 50%), radial-gradient(ellipse at 90% 60%, rgba(46,133,64,.10), transparent 55%), linear-gradient(180deg, var(--color-cream-section) 0%, var(--color-cream-warm) 100%); color: var(--color-text); min-height: 100vh; }
         .fh-hero {
           background: linear-gradient(rgba(30, 36, 31, 0.6), rgba(30, 36, 31, 0.75)),
-            url('/photos/gurgaon-02-1920.webp') center/cover;
+            url('/photos/gurgaon-15-1920.webp') center/cover;
           color: #fff; text-align: center; padding: 9rem 1.25rem 4.5rem;
         }
         .fh-eyebrow { letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; opacity: 0.85; margin: 0 0 0.75rem; }
