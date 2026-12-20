@@ -8,14 +8,14 @@ const inter = localFont({
 })
 
 export const metadata = {
-  title: 'Luxury Farmhouse in Gurgaon | Private Pool & Party Venue | Aravali Farm',
+  title: 'Private Farmhouse in Gurgaon | Private Pool & Party Venue | Aravali Farm',
   description: 'Book premium farmhouses in Gurgaon, Delhi NCR for pool parties, weddings, and weekend stays. Private, green, and luxurious spaces perfect for any occasion. Farmhouse for party in Gurgaon, farmhouse with pool, farmhouse for rent in Gurgaon.',
-  keywords: 'farmhouse in gurgaon, farmhouse in delhi, farmhouse in delhi ncr, farmhouse for party in gurgaon, farmhouse for rent in gurgaon, farmhouse for wedding in gurgaon, farmhouse for birthday party in gurgaon, farmhouse with pool in gurgaon, luxury farmhouse in gurgaon, farmhouse near sohna road gurgaon, farmhouse near delhi for weekend stay, private farmhouse near delhi ncr, farmhouse for day outing in gurgaon, farmhouse for corporate party in gurgaon, farmhouse for family get-together in gurgaon, best farmhouse near gurgaon, affordable farmhouse in delhi ncr, farmhouse booking in gurgaon, pool party farmhouse near delhi, farmhouse for couples near delhi, weekend getaway farmhouse gurgaon, farmhouse with bbq setup, farmhouse with music system, luxury stays near gurgaon, farmhouse for photoshoot in gurgaon, farmhouse for picnic near delhi ncr, farmhouse on rent for one day, farmhouse with indoor games, private pool farmhouse in delhi ncr',
+  keywords: 'farmhouse in gurgaon, farmhouse in delhi, farmhouse in delhi ncr, farmhouse for party in gurgaon, farmhouse for rent in gurgaon, farmhouse for wedding in gurgaon, farmhouse for birthday party in gurgaon, farmhouse with pool in gurgaon, private farmhouse in gurgaon, farmhouse near sohna road gurgaon, farmhouse near delhi for weekend stay, private farmhouse near delhi ncr, farmhouse for day outing in gurgaon, farmhouse for corporate party in gurgaon, farmhouse for family get-together in gurgaon, best farmhouse near gurgaon, affordable farmhouse in delhi ncr, farmhouse booking in gurgaon, pool party farmhouse near delhi, farmhouse for couples near delhi, weekend getaway farmhouse gurgaon, farmhouse with bbq setup, farmhouse with music system, luxury stays near gurgaon, farmhouse for photoshoot in gurgaon, farmhouse for picnic near delhi ncr, farmhouse on rent for one day, farmhouse with indoor games, private pool farmhouse in delhi ncr',
   icons: {
     icon: "/favicon.ico",   
   },
   openGraph: {
-    title: 'Luxury Farmhouse in Gurgaon | Private Pool & Party Venue | Aravali Farm',
+    title: 'Private Farmhouse in Gurgaon | Private Pool & Party Venue | Aravali Farm',
     description: 'Book premium farmhouses in Gurgaon, Delhi NCR for pool parties, weddings, and weekend stays. Private, green, and luxurious spaces perfect for any occasion.',
     type: 'website',
     url: 'https://aravalifarm.com',
@@ -24,7 +24,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     images: ['https://aravalifarm.com/photos/gurgaon-01-1280.webp'],
-    title: 'Luxury Farmhouse in Gurgaon | Private Pool & Party Venue',
+    title: 'Private Farmhouse in Gurgaon | Private Pool & Party Venue',
     description: 'Book premium farmhouses in Gurgaon, Delhi NCR for pool parties, weddings, and weekend stays.',
   },
   alternates: {
@@ -40,9 +40,9 @@ export default function RootLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': ['LodgingBusiness', 'EventVenue', 'Hotel'],
-    name: 'Aravali Farm - Luxury Farmhouse in Gurgaon',
+    name: 'Aravali Farm - Private Farmhouse in Gurgaon',
     image: 'https://aravalifarm.com/photos/gurgaon-01-1280.webp',
-    description: 'Premium luxury farmhouse in Gurgaon, Delhi NCR with private pool, lush lawns, and modern amenities. Perfect for farmhouse for party in Gurgaon, farmhouse for wedding in Gurgaon, farmhouse for birthday party in Gurgaon, and weekend stays near Delhi.',
+    description: 'Premium private farmhouse in Gurgaon, Delhi NCR with private pool, lush lawns, and modern amenities. Perfect for farmhouse for party in Gurgaon, farmhouse for wedding in Gurgaon, farmhouse for birthday party in Gurgaon, and weekend stays near Delhi.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Aravali Farm',

@@ -82,14 +82,14 @@ export default function GalleryPage() {
               marginBottom: '1rem',
               textShadow: '2px 2px 4px rgba(255, 255, 255, 0.7)'
             }}>
-               Luxury Farmhouse in Gurgaon
+               Private Farmhouse in Gurgaon
             </h1>
             <p style={{
               fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
               opacity: 0.9,
               textShadow: '1px 1px 2px rgba(0, 0, 0, 0.7)'
             }}>
-              Explore our luxury farmhouse with pool, lush lawns, and premium amenities for your perfect getaway
+              Explore our private farmhouse with pool, lush lawns, and premium amenities for your perfect getaway
             </p>
           </div>
         </div>

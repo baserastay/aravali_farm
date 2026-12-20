@@ -5,7 +5,7 @@
 ### Primary Keywords:
 1. Farm House in Gurgaon
 2. Farmhouse for Party in Gurgaon
-3. Luxury Farmhouse in Gurgaon
+3. Private Farmhouse in Gurgaon
 4. Farmhouse with Pool in Gurgaon
 5. Private Farmhouse for Rent in Gurgaon
 6. Weekend Getaway in Gurgaon
@@ -117,7 +117,7 @@
 ### Primary Keywords Used:
 - **Farmhouse in Gurgaon**: Appears in H1, meta, and content
 - **Farmhouse for Party in Gurgaon**: Featured prominently in party page
-- **Luxury Farmhouse in Gurgaon**: Used in titles and descriptions
+- **Private Farmhouse in Gurgaon**: Used in titles and descriptions
 - **Farmhouse with Pool in Gurgaon**: Emphasized throughout content
 - **Best Farmhouse in Gurgaon**: Used in multiple H1 headings
 
@@ -198,7 +198,7 @@ Amenities →
 #### 1. **ALT Tag Optimization** (For Gallery Images)
 When you add images, use these ALT text patterns:
 - `farmhouse for party in Gurgaon`
-- `luxury farmhouse with pool Gurgaon`
+- `private farmhouse with pool Gurgaon`
 - `Aravali Farm Gurgaon lawn area`
 - `private farmhouse with pool`
 - `pool party venue Gurgaon`
@@ -247,7 +247,7 @@ Create blog posts for:
 |---------|-----------|----------------|
 | Farmhouse for Party in Gurgaon | Medium | New page created |
 | Farmhouse with Pool in Gurgaon | Low-Medium | Optimized |
-| Luxury Farmhouse in Gurgaon | Low-Medium | Optimized |
+| Private Farmhouse in Gurgaon | Low-Medium | Optimized |
 | Private Farmhouse Rent Gurgaon | Medium | Content optimized |
 
 ---

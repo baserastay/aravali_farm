@@ -18,7 +18,7 @@ const CardPhotoSlideshow = ({
 }) => {
   if (!photos?.length) return null
   const index = currentPhotoIndex % photos.length
-  const size = isCenter ? { height: '200px' } : { height: '160px' }
+  const size = isCenter ? { height: '130px' } : { height: '110px' }
 
   return (
     <div className="review-card-slideshow" style={{
@@ -34,7 +34,7 @@ const CardPhotoSlideshow = ({
           <div
             key={i}
             role="img"
-            aria-label={`Guest photo ${i + 1} of ${photos.length}`}
+            aria-label="Review platform logo"
             style={{
               position: 'absolute',
               top: 0,
@@ -43,15 +43,19 @@ const CardPhotoSlideshow = ({
               bottom: 0,
               opacity: i === index ? 1 : 0,
               transition: 'opacity 0.4s ease',
-              backgroundImage: `url(${src})`,
-              backgroundSize: 'cover',
+              backgroundImage: `url("${src}")`,
+              backgroundSize: 'contain',
+              backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
+              backgroundOrigin: 'content-box',
+              padding: '1.5rem 2rem',
+              backgroundColor: '#fff',
             }}
           />
         ))}
       </div>
       {/* Dots */}
-      <div style={{
+      {photos.length > 1 && <div style={{
         display: 'flex',
         justifyContent: 'center',
         gap: '6px',
@@ -74,7 +78,7 @@ const CardPhotoSlideshow = ({
             }}
           />
         ))}
-      </div>
+      </div>}
     </div>
   )
 }
@@ -84,9 +88,15 @@ const ClientReview = () => {
   const [isAutoPlay, setIsAutoPlay] = useState(true)
   const [photoIndices, setPhotoIndices] = useState<Record<number, number>>({})
 
-  // Random guest placeholder images (picsum.photos – replace with real guest photos later)
-  const guestPhoto = (reviewId: number, photoIndex: number) =>
-    `https://picsum.photos/seed/guest-${reviewId}-${photoIndex}/400/300`
+  // Banner at the top of each card: the logo of the site the review came from
+  const LOGO = '/Images/Aravali Farm Images/Hotel Images/'
+  const banner: Record<string, string> = {
+    Google: LOGO + 'google-2.png',
+    MakeMyTrip: LOGO + 'Make my trip-2.png',
+    Agoda: LOGO + 'Agoda_Logo_1.png',
+    'Booking.com': LOGO + 'Booking-1.png',
+    Airbnb: LOGO + 'Airbnb2.png',
+  }
 
   const reviews = [
     {
@@ -97,7 +107,7 @@ const ClientReview = () => {
       stars: "🌟 🌟 🌟 🌟 🌟",
       image: "/Images/Aravali Farm Images/Hotel Images/google-1.jpeg",
       rating: 5,
-      photos: [guestPhoto(1, 0), guestPhoto(1, 1), guestPhoto(1, 2), guestPhoto(1, 3)],
+      photos: [],
     },
     {
       id: 2,
@@ -107,7 +117,7 @@ const ClientReview = () => {
       stars: "🌟 🌟 🌟 🌟 🌟",
       image: "/Images/Aravali Farm Images/Hotel Images/Make my trip.png",
       rating: 5,
-      photos: [guestPhoto(2, 0), guestPhoto(2, 1), guestPhoto(2, 2)],
+      photos: [],
     },
     {
       id: 4,
@@ -117,7 +127,7 @@ const ClientReview = () => {
       stars: "🌟 🌟 🌟 🌟 🌟",
       image: "/Images/Aravali Farm Images/Hotel Images/Agoda_Logo_1.png",
       rating: 5,
-      photos: [guestPhoto(4, 0), guestPhoto(4, 1), guestPhoto(4, 2), guestPhoto(4, 3)],
+      photos: [],
     },
     {
       id: 3,
@@ -127,7 +137,7 @@ const ClientReview = () => {
       stars: "🌟 🌟 🌟 🌟 🌟",
       image: "/Images/Aravali Farm Images/Hotel Images/Booking-1.png",
       rating: 5,
-      photos: [guestPhoto(3, 0), guestPhoto(3, 1), guestPhoto(3, 2)],
+      photos: [],
     },
     {
       id: 5,
@@ -137,7 +147,7 @@ const ClientReview = () => {
       stars: "🌟 🌟 🌟 🌟 🌟",
       image: "/Images/Aravali Farm Images/Hotel Images/Airbnb2.png",
       rating: 5,
-      photos: [guestPhoto(5, 0), guestPhoto(5, 1), guestPhoto(5, 2), guestPhoto(5, 3)],
+      photos: [],
     },
     {
       id: 6,
@@ -147,7 +157,7 @@ const ClientReview = () => {
       stars: "🌟 🌟 🌟 🌟 🌟",
       image: "/Images/Aravali Farm Images/Hotel Images/Make my trip-2.png",
       rating: 5,
-      photos: [guestPhoto(6, 0), guestPhoto(6, 1), guestPhoto(6, 2)],
+      photos: [],
     },
   ]
 
@@ -176,7 +186,7 @@ const ClientReview = () => {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Aravali Farm",
-    "description": "Luxury farmhouse in Gurgaon with private pool, perfect for parties, weddings, and weekend getaways",
+    "description": "Private farmhouse in Gurgaon with private pool, perfect for parties, weddings, and weekend getaways",
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5",
@@ -498,7 +508,7 @@ const ClientReview = () => {
                   >
                     {/* Guest photos slideshow */}
                     <CardPhotoSlideshow
-                      photos={review.photos ?? []}
+                      photos={banner[review.source] ? [banner[review.source]] : []}
                       reviewId={review.id}
                       currentPhotoIndex={photoIndices[review.id] ?? 0}
                       onPhotoChange={handlePhotoChange}
@@ -523,7 +533,7 @@ const ClientReview = () => {
                     }}>
                       <img 
                         src={review.image} 
-                        alt={`${review.source} review for Aravali Farm - Luxury Farmhouse in Gurgaon`}
+                        alt={`${review.source} review for Aravali Farm - Private Farmhouse in Gurgaon`}
                         itemProp="publisher"
                         style={{
                           width: '80%',

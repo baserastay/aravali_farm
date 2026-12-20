@@ -3,7 +3,7 @@
 ## ✅ Completed SEO Optimizations
 
 ### 1. **Root Layout (app/layout.tsx)**
-- ✅ Enhanced meta title: "Luxury Farmhouse in Gurgaon | Private Pool & Party Venue | Aravali Farm"
+- ✅ Enhanced meta title: "Private Farmhouse in Gurgaon | Private Pool & Party Venue | Aravali Farm"
 - ✅ Comprehensive meta description with primary keywords
 - ✅ Complete keyword list including all primary, secondary, and LSI keywords
 - ✅ Enhanced OpenGraph tags with images and URLs
@@ -17,9 +17,9 @@
   - Area served information
 
 ### 2. **Hero Section (app/components/Slideshow.tsx)**
-- ✅ SEO-optimized hero subtitle: "Luxury Farmhouse in Gurgaon with Private Pool • Perfect for Parties, Weddings & Weekend Getaways"
+- ✅ SEO-optimized hero subtitle: "Private Farmhouse in Gurgaon with Private Pool • Perfect for Parties, Weddings & Weekend Getaways"
 - ✅ All image alt tags optimized with keyword-rich descriptions:
-  - "Luxury Farmhouse in Gurgaon with Private Pool and Lush Green Lawn"
+  - "Private Farmhouse in Gurgaon with Private Pool and Lush Green Lawn"
   - "Farmhouse for Party in Gurgaon - Premium Venue for Celebrations"
   - "Farmhouse with Bonfire Setup in Delhi NCR - Perfect for Evening Gatherings"
   - And more...
@@ -37,7 +37,7 @@
 - ✅ CTA sections optimized with target keywords
 
 ### 4. **Content Sections (app/components/ContentSections.tsx)**
-- ✅ Overview section H2: "About Our Luxury Farmhouse in Gurgaon"
+- ✅ Overview section H2: "About Our Private Farmhouse in Gurgaon"
 - ✅ Content enriched with primary and LSI keywords:
   - "best farmhouse near Gurgaon"
   - "farmhouse for party in Gurgaon"
@@ -62,7 +62,7 @@
 ### 6. **Image Alt Tags Optimization**
 - ✅ All images in Slideshow component optimized
 - ✅ All images in PropertyPhotos component optimized with descriptive, keyword-rich alt tags:
-  - "Luxury Farmhouse in Gurgaon - Exterior View of Premium Property"
+  - "Private Farmhouse in Gurgaon - Exterior View of Premium Property"
   - "Farmhouse with Pool in Gurgaon - Private Swimming Pool for Pool Parties"
   - "Farmhouse for Birthday Party in Gurgaon - Perfect Venue for Celebrations"
   - And 15+ more optimized alt tags
@@ -78,7 +78,7 @@
 ✅ Farmhouse for wedding in Gurgaon
 ✅ Farmhouse for birthday party in Gurgaon
 ✅ Farmhouse with pool in Gurgaon
-✅ Luxury farmhouse in Gurgaon
+✅ Private farmhouse in Gurgaon
 ✅ Farmhouse near Sohna Road Gurgaon
 ✅ Farmhouse near Delhi for weekend stay
 ✅ Private farmhouse near Delhi NCR
@@ -132,7 +132,7 @@
 
 1. **Google My Business (GMB)**
    - Create/optimize GMB profile
-   - Use name: "Luxury Farmhouse in Gurgaon – Aravali Farm"
+   - Use name: "Private Farmhouse in Gurgaon – Aravali Farm"
    - Add 20+ high-quality images with keyword-rich captions
    - Collect and respond to reviews
 
