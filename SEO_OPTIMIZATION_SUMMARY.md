@@ -99,7 +99,7 @@
   "description": "Premium farmhouse in Gurgaon...",
   "address": { ... },
   "geo": { "latitude": "28.2918", "longitude": "76.9234" },
-  "telephone": "+91-7903962473",
+  "telephone": "+91-9211255393",
   "amenityFeature": [...]
 }
 ```
@@ -205,7 +205,7 @@ When you add images, use these ALT text patterns:
 
 #### 2. **Google My Business Listing**
 - Create/optimize GMB profile
-- Add accurate NAP (Name, Address, Phone): "Aravali Farm, Gurgaon, +91-7903962473"
+- Add accurate NAP (Name, Address, Phone): "Aravali Farm, Gurgaon, +91-9211255393"
 - Add photos (especially pool, lawn, rooms)
 - Enable messaging and booking
 - Collect reviews
@@ -308,7 +308,7 @@ Your website is now SEO-optimized with:
 
 **Contact Information:**
 - Email: aravalifarm21@gmail.com
-- Phone: +91 7903962473 / +91 9211255393
+- Phone: +91 9211255393 / +91 9211255393
 
 ---
 

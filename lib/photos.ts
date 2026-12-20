@@ -1,6 +1,6 @@
 // Property photos: web-sized WebP copies in public/photos, made by `npm run photos`
 // from the originals in the S3 bucket "aravali". Each photo exists in WIDTHS sizes.
-import { GALLERY_KEYS, WIDTHS, slug } from './photoKeys.mjs'
+import { GALLERY_KEYS, NOIDA_KEYS, WIDTHS, slug } from './photoKeys.mjs'
 
 const BASE = '/photos/'
 
@@ -12,4 +12,6 @@ export const srcSetOf = (url: string) =>
   url.startsWith(BASE) ? WIDTHS.map((w: number) => `${url.replace(/-\d+\.webp$/, `-${w}.webp`)} ${w}w`).join(', ') : undefined
 
 export const GALLERY = GALLERY_KEYS.map((k: string) => photo(k))
-export const HERO = photo('POOL.png')
+export const NOIDA_GALLERY = NOIDA_KEYS.map((k: string) => photo(k))
+export const HERO = photo('gurgaon-01.jpg')
+export const NOIDA_HERO = photo('noida-01.jpg')

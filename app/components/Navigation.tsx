@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import './Navigation.css'
+import MobileMenu from './MobileMenu'
 
 interface NavigationProps {
   // No location props needed anymore
@@ -25,7 +26,8 @@ const Navigation = ({}: NavigationProps) => {
   const navItems = [
     // { name: 'Blogs', href: '#blogs' },
     { name: 'Farmhouse', href: '/farmhouse' },
-    { name: 'Call us - +91 7903962473', href: '/contact' },
+    { name: "Basera Stay's", href: 'https://www.baserastay.in' },
+    { name: 'Call us - +91 9211255393', href: '/contact' },
     
   ]
 
@@ -94,7 +96,8 @@ const Navigation = ({}: NavigationProps) => {
                   src="/Images/Aravali Farm Images/Aravali logo.png"
                   alt="Aravali Farm Logo"
                   style={{
-                    width: '200px',
+                    width: 'clamp(180px, 48vw, 250px)',
+                    marginTop: '14px',
                     height: 'auto',
                     objectFit: 'contain',
                     transition: 'transform 0.3s ease',
@@ -201,18 +204,7 @@ const Navigation = ({}: NavigationProps) => {
 
         {/* Mobile dropdown menu */}
         {isMobileMenuOpen && (
-          <div className="nav-mobile-dropdown">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="nav-mobile-dropdown-link"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
+          <MobileMenu items={navItems} onClose={() => setIsMobileMenuOpen(false)} />
         )}
       </div>
 

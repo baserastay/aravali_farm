@@ -19,20 +19,13 @@ export const metadata = {
     description: 'Book premium farmhouses in Gurgaon, Delhi NCR for pool parties, weddings, and weekend stays. Private, green, and luxurious spaces perfect for any occasion.',
     type: 'website',
     url: 'https://aravalifarm.com',
-    images: [
-      {
-        url: 'https://aravalifarm.com/photos/pool-1280.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Luxury Farmhouse in Gurgaon with Private Pool',
-      },
-    ],
+    images: [{ url: 'https://aravalifarm.com/photos/gurgaon-01-1280.webp', alt: 'Aravali Farm Gurgaon with private pool' }],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['https://aravalifarm.com/photos/gurgaon-01-1280.webp'],
     title: 'Luxury Farmhouse in Gurgaon | Private Pool & Party Venue',
     description: 'Book premium farmhouses in Gurgaon, Delhi NCR for pool parties, weddings, and weekend stays.',
-    images: ['https://aravalifarm.com/photos/pool-1280.webp'],
   },
   alternates: {
     canonical: 'https://aravalifarm.com',
@@ -48,8 +41,8 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': ['LodgingBusiness', 'EventVenue', 'Hotel'],
     name: 'Aravali Farm - Luxury Farmhouse in Gurgaon',
+    image: 'https://aravalifarm.com/photos/gurgaon-01-1280.webp',
     description: 'Premium luxury farmhouse in Gurgaon, Delhi NCR with private pool, lush lawns, and modern amenities. Perfect for farmhouse for party in Gurgaon, farmhouse for wedding in Gurgaon, farmhouse for birthday party in Gurgaon, and weekend stays near Delhi.',
-    image: 'https://aravalifarm.com/photos/pool-1280.webp',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Aravali Farm',
@@ -64,7 +57,7 @@ export default function RootLayout({
       longitude: '76.9234'
     },
     url: 'https://aravalifarm.com',
-    telephone: '+91-7903962473',
+    telephone: '+91-9211255393',
     priceRange: '₹₹',
     starRating: {
       '@type': 'Rating',

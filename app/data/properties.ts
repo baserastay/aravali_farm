@@ -1,12 +1,12 @@
 import type { PropertyItem, SiteContent } from '@/lib/types'
-import { GALLERY, HERO } from '@/lib/photos'
+import { GALLERY, HERO, NOIDA_GALLERY, NOIDA_HERO } from '@/lib/photos'
 
 // ── Aravali Farm properties ──────────────────────────────────────────────
 // One list used by the home-page cards AND the /property/[id] detail page.
 // Edit facts here; both places update.
 
-export const PHONE = '+91 7903962473'
-export const WHATSAPP = '917903962473'
+export const PHONE = '+91 9211255393'
+export const WHATSAPP = '919211255393'
 
 export type FarmProperty = PropertyItem & {
   name: string
@@ -19,12 +19,7 @@ export type FarmProperty = PropertyItem & {
 const HOUSE_RULES = [
   'Valid government photo ID required for all guests at check-in',
   'Check-in and check-out times as confirmed at booking',
-  'Children must be supervised by an adult in and around the pool',
-  'No glass bottles or food in the pool area',
-  'Music allowed at a moderate volume; keep it low after 10 PM',
-  'No smoking inside the rooms',
   'Guests are responsible for any damage to the property',
-  'Maximum 20 guests allowed at this property',
   'Only the number of guests confirmed at booking are allowed',
 ]
 
@@ -32,11 +27,12 @@ export const properties: FarmProperty[] = [
   {
     id: 'gurgaon',
     name: 'Aravali Farm',
-    title: 'Aravali Farm Gurgaon – Luxury Farmhouse with Private Pool',
+    title: 'Aravali Farm Gurgaon – Private Farmhouse with Private Pool',
     location: 'Gurgaon, Delhi NCR',
-    tagline: 'Luxury farmhouse with private pool',
+    mapLink: 'https://maps.app.goo.gl/iqzzFeLnuTF2PNhP8',
+    tagline: 'Private farmhouse with private pool',
     description:
-      'Nestled in the serene Aravalis, a private retreat that combines modern comfort with rustic charm. Spacious lawns, a sparkling pool and elegant living spaces make it ideal for weekend stays and celebrations.',
+      'Aravali Farm is a beautiful 3 BHK private farmhouse nestled in the serene Aravalis, offering you an entire private property for an exclusive and comfortable stay. The farmhouse features a private swimming pool, a relaxing gazebo, and a music system with no music restrictions – enjoy your favourite music until 4–6 AM!\n\nWith dedicated private parking, indoor and outdoor games, comfortable stay arrangements, and all essential farmhouse amenities, Aravali Farm is the perfect destination for weekend getaways, private celebrations, and memorable gatherings with friends and family.',
     images: GALLERY,
     bedrooms: 3,
     bathrooms: 2,
@@ -71,16 +67,16 @@ export const properties: FarmProperty[] = [
     location: 'Noida, Delhi NCR',
     tagline: 'Poolside farmhouse with lounge seating',
     description:
-      'A calm, green escape with a poolside sitting area, separate lounge spaces and a beautifully kept garden. Perfect for intimate gatherings, day-outs and relaxed staycations.',
-    images: [],
-    bedrooms: 3,
+      'Aravali Farm is a beautiful 2 BHK private farmhouse nestled in the serene Aravalis, offering you an entire private property for an exclusive and comfortable stay. The farmhouse features a private swimming pool, a relaxing gazebo, and a music system with no music restrictions – enjoy your favourite music until 4–6 AM!\n\nWith dedicated private parking, indoor and outdoor games, comfortable stay arrangements, and all essential farmhouse amenities, Aravali Farm is the perfect destination for weekend getaways, private celebrations, and memorable gatherings with friends and family.',
+    images: NOIDA_GALLERY,
+    bedrooms: 2,
     bathrooms: 2,
     price: '',
     propertyType: 'Farmhouse',
     showPool: true,
     poolLabel: 'Private Swimming Pool',
     highlights: [
-      { icon: '🛏️', label: '3 Bedrooms' },
+      { icon: '🛏️', label: '2 Bedrooms' },
       { icon: '🛁', label: '2 Bathrooms' },
       { icon: '🏊', label: 'Private Swimming Pool' },
       { icon: '⛱️', label: 'Gazebo' },
@@ -97,7 +93,7 @@ export const properties: FarmProperty[] = [
     houseRules: HOUSE_RULES,
     faqs: [],
     bookedDates: [],
-    cardTitle: 'Aravali Farm', cardLocation: 'Noida, Delhi NCR', cardPrice: '', coverImage: '',
+    cardTitle: 'Aravali Farm', cardLocation: 'Noida, Delhi NCR', cardPrice: '', coverImage: NOIDA_HERO,
   },
 ]
 

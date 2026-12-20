@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import ImageModal from '@/app/components/ImageModal'
 import Link from 'next/link'
 import { properties, PHONE, WHATSAPP } from '@/app/data/properties'
 import { NO_PHOTO } from '@/lib/stay'
@@ -20,21 +21,6 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
     },
   }
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
-      if (e.key === 'ArrowRight') go(1)
-      if (e.key === 'ArrowLeft') go(-1)
-    }
-    window.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
-    }
-  }, [open])
 
   return (
     <div className="fh-gallery">
@@ -53,20 +39,21 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
       </div>
       <div className="fh-thumbs">
         {images.map((src, idx) => (
-          <button key={src} className={idx === i ? 'on' : ''} onClick={() => setI(idx)} ref={idx === i ? (el) => { const row = el?.parentElement; if (el && row) { const a = el.getBoundingClientRect(), b = row.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) row.scrollLeft += a.left - b.left } } : undefined} aria-label={`Show photo ${idx + 1}`}>
+          <button key={src} className={idx === i ? 'on' : ''} onClick={() => setI(idx)} ref={idx === i ? (el) => { const row = el?.parentElement; if (el && row) { const a = el.getBoundingClientRect(), b = row.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) row.scrollLeft += a.left - b.left; if (a.top < b.top) row.scrollTop += a.top - b.top; else if (a.bottom > b.bottom) row.scrollTop += a.bottom - b.bottom } } : undefined} aria-label={`Show photo ${idx + 1}`}>
             <img src={src.replace(/-\d+\.webp$/, '-640.webp')} alt="" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
 
       {open && (
-        <div className="fh-lb" role="dialog" aria-modal="true" aria-label={`${name} photos`} onClick={() => setOpen(false)} {...swipe}>
-          <button className="fh-lb-close" aria-label="Close" onClick={() => setOpen(false)}>✕</button>
-          <img src={images[i]} srcSet={srcSetOf(images[i])} sizes="100vw" alt={`${name} photo ${i + 1}`} onClick={(e) => e.stopPropagation()} />
-          <button className="fh-arrow l" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); go(-1) }}>‹</button>
-          <button className="fh-arrow r" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); go(1) }}>›</button>
-          <span className="fh-lb-count">{i + 1} / {images.length}</span>
-        </div>
+        <ImageModal
+          imageSrc={images[i]}
+          onClose={() => setOpen(false)}
+          onNext={() => go(1)}
+          onPrev={() => go(-1)}
+          currentIndex={i}
+          totalImages={images.length}
+        />
       )}
     </div>
   )
@@ -127,7 +114,7 @@ export default function FarmhouseCards({ title }: { title?: string }) {
         .fh { font-family: var(--font-body); background: radial-gradient(ellipse at 15% 0%, rgba(232,199,122,.18), transparent 50%), radial-gradient(ellipse at 90% 60%, rgba(46,133,64,.10), transparent 55%), linear-gradient(180deg, var(--color-cream-section) 0%, var(--color-cream-warm) 100%); color: var(--color-text); min-height: 100vh; }
         .fh-hero {
           background: linear-gradient(rgba(30, 36, 31, 0.6), rgba(30, 36, 31, 0.75)),
-            url('/photos/living-room-1920.webp') center/cover;
+            url('/photos/gurgaon-02-1920.webp') center/cover;
           color: #fff; text-align: center; padding: 9rem 1.25rem 4.5rem;
         }
         .fh-eyebrow { letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; opacity: 0.85; margin: 0 0 0.75rem; }
@@ -173,6 +160,10 @@ export default function FarmhouseCards({ title }: { title?: string }) {
         .fh-thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; aspect-ratio: 1; background: none; opacity: 0.65; transition: all 0.2s; }
         .fh-thumbs button.on { border-color: var(--color-accent); opacity: 1; }
         .fh-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        /* Desktop: all photos as a small grid under the main photo, filling the space beside the details */
+        @media (min-width: 901px) {
+          .fh-thumbs { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-columns: auto; overflow-x: hidden; overflow-y: auto; max-height: 36rem; scroll-snap-type: y proximity; padding-right: 4px; }
+        }
 
         .fh-info { padding: 0.5rem 0.5rem 0.5rem 0; }
         .fh-card.rev .fh-info { padding: 0.5rem 0 0.5rem 0.5rem; }

@@ -15,6 +15,7 @@ export interface PropertyItem {
   hidden?: boolean // kept in admin but not shown on the website
   deletedAt?: string
   mapQuery?: string // address / place shown on Google map
+  mapLink?: string // direct Google Maps link for the 'Open in Google Maps' button
   airbnbUrl?: string // same property on Airbnb
   mmtUrl?: string // on MakeMyTrip
   bookingUrl?: string // on Booking.com

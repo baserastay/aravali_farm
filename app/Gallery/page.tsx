@@ -24,7 +24,7 @@ export default function GalleryPage() {
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundImage: 'url("/photos/garden3-night-1920.webp")', backgroundColor: 'var(--color-sage-dark)',
+    backgroundImage: 'url("/photos/gurgaon-03-1920.webp")', backgroundColor: 'var(--color-sage-dark)',
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',

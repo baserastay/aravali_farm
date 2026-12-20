@@ -1,18 +1,17 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { photo } from '@/lib/photos'
+import { photo, srcSetOf } from '@/lib/photos'
 
 const Slideshow = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   const slides = [
-    { key: 'POOL.png', alt: 'Luxury Farmhouse in Gurgaon with Private Pool' },
-    { key: 'ENTRANCE.png', alt: 'Aravali Farm entrance' },
-    { key: 'GARDEN3-NIGHT.png', alt: 'Farmhouse garden lit up at night' },
-    { key: 'LIVING-ROOM.png', alt: 'Farmhouse living room' },
-    { key: 'POOL2-NIGHT.png', alt: 'Private pool at night' },
-    { key: 'ROOM-A.png', alt: 'Farmhouse bedroom' },
+    { key: 'gurgaon-01.jpg', alt: 'Aravali Farm Gurgaon with private pool' },
+    { key: 'gurgaon-02.jpg', alt: 'Aravali Farm Gurgaon' },
+    { key: 'noida-01.jpg', alt: 'Aravali Farm Noida' },
+    { key: 'gurgaon-03.jpg', alt: 'Aravali Farm Gurgaon' },
+    { key: 'noida-02.jpg', alt: 'Aravali Farm Noida' },
   ]
 
   useEffect(() => {
@@ -29,11 +28,7 @@ const Slideshow = () => {
           key={index}
           className={`slide ${index === currentSlide ? 'active' : ''}`}
           style={{
-            // Only the current and next slide load their photo
-            backgroundImage: index === currentSlide || index === (currentSlide + 1) % slides.length ? `url('${photo(slide.key, 1920)}')` : 'none',
             backgroundColor: 'var(--color-sage-dark)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
             position: 'absolute',
             top: 0,
             left: 0,
@@ -43,6 +38,19 @@ const Slideshow = () => {
             transition: 'opacity 1s ease-in-out'
           }}
         >
+          {/* Only the current and next slide load their photo; the browser picks 640/1280/1920 for the screen */}
+          {(index === currentSlide || index === (currentSlide + 1) % slides.length) && (
+            <img
+              src={photo(slide.key, 1280)}
+              srcSet={srcSetOf(photo(slide.key, 1280))}
+              sizes="100vw"
+              alt={slide.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchPriority={index === 0 ? 'high' : 'low'}
+              decoding="async"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+            />
+          )}
           <div style={{
             position: 'absolute',
             top: 0,
@@ -96,24 +104,7 @@ const Slideshow = () => {
         ARAVALI FARM
       </h1>
 
-      <div style={{
-        width: '21rem',
-        height: '0.5px',
-        background: '#ffffffff',
-        marginBottom: '1rem'
-      }}>
 
-      </div>
-
-      <p style={{
-        color: 'white',
-        fontSize: 'clamp(1rem, 4vw, 1.25rem)',
-            fontFamily: 'var(--font-body)',
-        letterSpacing: '0.2em',
-        fontWeight: '200'
-      }}>
-        Luxury Farmhouse in Gurgaon with Private Pool 
-      </p>
 
 
     </div>
@@ -254,9 +245,9 @@ const Slideshow = () => {
         }
         
         @media (max-width: 768px) {
-          .slideshow-container { height: 68svh !important; }
+          .slideshow-container { height: 100svh !important; }
           div[style*="height: 100vh"] {
-            height: 68svh !important;
+            height: 100svh !important;
           }
           
           div[style*="marginTop: 0"] {
@@ -286,7 +277,7 @@ const Slideshow = () => {
         
         @media (max-width: 480px) {
           div[style*="height: 100vh"] {
-            height: 68svh !important;
+            height: 100svh !important;
           }
           
           div[style*="marginTop: 0"] {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import MobileMenu from './MobileMenu'
 
 interface NavigationProps {
   // No location props needed anymore
@@ -13,7 +14,8 @@ const Navigationforgallery = ({}: NavigationProps) => {
   const navItems = [
     // { name: 'Blogs', href: '#blogs' },
     { name: 'Farmhouse', href: '/farmhouse' },
-    { name: 'Call us - +91 7903962473', href: '/contact' },
+    { name: "Basera Stay's", href: 'https://www.baserastay.in' },
+    { name: 'Call us - +91 9211255393', href: '/contact' },
     ]
 
   return (
@@ -53,7 +55,8 @@ const Navigationforgallery = ({}: NavigationProps) => {
                 src="/Images/Aravali Farm Images/Aravali logo.png"
                 alt="Aravali Farm Logo"
                 style={{
-                  width: '200px',
+                  width: 'clamp(180px, 48vw, 250px)',
+                  marginTop: '14px',
                   height: 'auto',
                   objectFit: 'contain',
                   transition: 'transform 0.3s ease',
@@ -155,56 +158,8 @@ const Navigationforgallery = ({}: NavigationProps) => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div
-            style={{
-              position: 'absolute',
-              top: '80px',
-              right: '16px',
-              width: 'auto',
-              minWidth: '120px',
-              background: 'rgba(255, 255, 255, 0.98)',
-              backdropFilter: 'blur(10px)',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.08)',
-              borderRadius: '8px',
-              padding: '0.5rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.25rem',
-              zIndex: 1000,
-            }}
-            className="mobile-menu"
-          >
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                style={{
-                  fontSize: '0.7rem',
-                  fontFamily: 'var(--font-body)',
-                  fontWeight: '500',
-                  color: 'var(--color-text)',
-                  textDecoration: 'none',
-                  padding: '0.4rem 0.8rem',
-                  borderRadius: '6px',
-                  transition: 'all 0.2s ease',
-                  display: 'block',
-                  textAlign: 'left',
-                }}
-                onMouseOver={(e) => {
-                  const target = e.target as HTMLAnchorElement
-                  target.style.background = 'rgba(17, 17, 17, 0.05)'
-                  target.style.color = 'var(--color-text)'
-                }}
-                onMouseOut={(e) => {
-                  const target = e.target as HTMLAnchorElement
-                  target.style.background = 'transparent'
-                  target.style.color = 'var(--color-text)'
-                }}
-              >
-                {item.name}
-              </Link>
-            ))}
+          <div style={{ position: 'absolute', top: '72px', left: 0, right: 0, zIndex: 1000 }}>
+            <MobileMenu items={navItems} onClose={() => setIsMobileMenuOpen(false)} />
           </div>
         )}
       </div>

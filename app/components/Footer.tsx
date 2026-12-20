@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 const Footer = () => {
   const whatsAppBg = 'var(--color-whatsapp)'
-  const contact = { whatsapp: 'https://wa.me/917903962473', tel: '+917903962473' }
+  const contact = { whatsapp: 'https://wa.me/919211255393', tel: '+919211255393' }
   return (
     <>
       <style jsx>{`
@@ -207,7 +207,7 @@ const Footer = () => {
         </div>
         {/* Floating WhatsApp button */}
         <a
-          href="https://wa.me/917903962473"
+          href="https://wa.me/919211255393"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp"

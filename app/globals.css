@@ -161,9 +161,9 @@ html {
 @media (max-width: 768px) {
   .image-modal-main-container {
     top: 60px !important;
-    left: 20px !important;
-    right: 20px !important;
-    bottom: 100px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 70px !important;
   }
   
   .image-modal-close-btn {
@@ -183,10 +183,10 @@ html {
 
 @media (max-width: 480px) {
   .image-modal-main-container {
-    top: 50px !important;
-    left: 15px !important;
-    right: 15px !important;
-    bottom: 80px !important;
+    top: 56px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 64px !important;
   }
   
   .image-modal-close-btn {
@@ -382,4 +382,12 @@ html.no-anim [style*="spin 1s"] { animation: spin 1s linear infinite !important;
   font-size: 0.85rem;
   color: var(--color-text-muted);
   margin: 0.4rem 0 0;
+}
+
+/* Hero "ARAVALI FARM" title: larger on mobile (overrides generic h1 scaling) */
+@media (max-width: 768px) {
+  .slideshow-container h1 {
+    font-size: clamp(2.2rem, 11vw, 3.75rem) !important;
+    line-height: 1.05 !important;
+  }
 }

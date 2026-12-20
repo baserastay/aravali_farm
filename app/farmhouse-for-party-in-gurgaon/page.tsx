@@ -16,7 +16,7 @@ export default function PartyPage() {
       <section style={{
         padding: '6rem 2rem 4rem',
         background: 'var(--color-sage-dark)',
-        backgroundImage: 'url("/photos/pool2-night-1920.webp")',
+        backgroundImage: 'url("/photos/gurgaon-01-1920.webp")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         textAlign: 'center',

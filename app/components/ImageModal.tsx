@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useDialog } from '@/app/components/useDialog'
 import { srcSetOf } from '@/lib/photos'
 
@@ -32,7 +33,8 @@ const ImageModal = ({ imageSrc, onClose, onNext, onPrev, currentIndex, totalImag
     return () => document.removeEventListener('keydown', handleKeyPress)
   }, [])
 
-  return (
+  // Rendered on <body> so an animated (transformed) parent cannot trap the fixed overlay inside itself
+  return createPortal(
     <div
       ref={boxRef}
       role="dialog"
@@ -186,10 +188,10 @@ const ImageModal = ({ imageSrc, onClose, onNext, onPrev, currentIndex, totalImag
         className="image-modal-main-container"
         style={{
           position: 'fixed',
-          top: '80px',
-          left: '40px',
-          right: '40px',
-          bottom: '120px',
+          top: '60px',
+          left: '80px',
+          right: '80px',
+          bottom: '60px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center'
@@ -203,14 +205,10 @@ const ImageModal = ({ imageSrc, onClose, onNext, onPrev, currentIndex, totalImag
           alt="Full size view"
           onLoad={() => setImageLoaded(true)}
           style={{
-            maxWidth: '100%',
-            maxHeight: '100%',
-            width: 'auto',
-            height: 'auto',
+            width: '100%',
+            height: '100%',
             objectFit: 'contain',
             objectPosition: 'center',
-            borderRadius: '8px',
-            boxShadow: '0 4px 30px rgba(0, 0, 0, 0.7)',
             transition: 'opacity 0.3s ease',
             opacity: imageLoaded ? 1 : 0,
             display: 'block'
@@ -300,7 +298,7 @@ const ImageModal = ({ imageSrc, onClose, onNext, onPrev, currentIndex, totalImag
         }
       `}</style>
     </div>
-  )
+  , document.body)
 }
 
 export default ImageModal

@@ -8,7 +8,7 @@ import { GUEST_OPTIONS, guestLabel, MAX_GUESTS_NOTE } from '@/lib/guestOptions'
 // Success Modal Component
 function SuccessModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const phoneNumbers = [
-    { number: '+91 7903962473', whatsapp: '917903962473' },
+    { number: '+91 9211255393', whatsapp: '919211255393' },
     { number: '+91 9211255393', whatsapp: '919211255393' }
   ]
 

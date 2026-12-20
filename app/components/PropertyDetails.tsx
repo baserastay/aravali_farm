@@ -1242,6 +1242,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               lineHeight: '1.7',
               color: 'var(--color-text-muted)',
               marginBottom: 0,
+              whiteSpace: 'pre-line',
               fontFamily: 'var(--font-body)'
             }}>
               {property.description}
@@ -1268,8 +1269,8 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             </h2>
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-              gap: '1rem'
+              gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))',
+              gap: '0.75rem'
             }}>
               {property.amenities.map((amenity, index) => (
                 <div
@@ -1277,19 +1278,34 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.75rem',
-                    fontSize: '0.95rem',
+                    gap: '0.6rem',
+                    padding: '0.7rem 0.9rem',
+                    borderRadius: '10px',
+                    background: 'var(--color-cream-warm)',
+                    border: '1px solid var(--color-border)',
+                    fontSize: '0.92rem',
+                    fontWeight: 500,
                     color: 'var(--color-text)',
-                    fontFamily: 'var(--font-body)'
+                    fontFamily: 'var(--font-body)',
+                    textTransform: 'none',
+                    lineHeight: 1.3
                   }}
                 >
-                  <div style={{
-                    color: 'var(--color-sage)',
-                    fontSize: '1.2rem'
+                  <span style={{
+                    flexShrink: 0,
+                    width: 22,
+                    height: 22,
+                    borderRadius: '50%',
+                    background: 'var(--color-sage)',
+                    color: 'white',
+                    fontSize: '0.75rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
                   }}>
                     ✓
-                  </div>
-                  {amenity}
+                  </span>
+                  <span>{amenity}</span>
                 </div>
               ))}
             </div>
@@ -1332,7 +1348,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                 <>
                   <iframe title="Map" src={`https://www.google.com/maps?q=${encodeURIComponent(property.mapQuery || property.location)}&output=embed`}
                     style={{ width: '100%', flex: 1, minHeight: 260, border: 0, borderRadius: 10 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(property.mapQuery || property.location)}`} target="_blank" rel="noopener noreferrer"
+                  <a href={property.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(property.mapQuery || property.location)}`} target="_blank" rel="noopener noreferrer"
                     style={{ marginTop: 12, fontSize: '0.9rem', color: 'var(--color-sage)', textDecoration: 'none', fontWeight: 500 }}>Open in Google Maps ↗</a>
                 </>
               ) : <div style={{ flex: 1, minHeight: 200, borderRadius: 10, background: 'var(--color-cream-warm)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-text-soft)', fontSize: '0.9rem' }}>Map coming soon</div>}
