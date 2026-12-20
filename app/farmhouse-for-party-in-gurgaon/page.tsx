@@ -52,7 +52,7 @@ export default function PartyPage() {
             marginBottom: '1rem',
             textShadow: '0 2px 10px rgba(0, 0, 0, 0.3)'
           }}>
-            Farmhouse for Party in Gurgaon | Luxury Venue with Private Pool & Party Setup
+            Farmhouse for Party in Gurgaon | Private Venue with Private Pool & Party Setup
           </h1>
           <p style={{
             fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
@@ -226,7 +226,7 @@ export default function PartyPage() {
             gap: '2rem'
           }}>
             {[
-              { icon: '🎂', title: 'Birthday Parties', desc: 'Farmhouse for birthday party in Gurgaon - Make birthdays memorable with our luxury venue perfect for celebrations' },
+              { icon: '🎂', title: 'Birthday Parties', desc: 'Farmhouse for birthday party in Gurgaon - Make birthdays memorable with our private venue perfect for celebrations' },
               { icon: '🏢', title: 'Corporate Events', desc: 'Farmhouse for corporate party in Gurgaon - Professional atmosphere perfect for team building and meetings' },
               { icon: '💝', title: 'Wedding Functions', desc: 'Farmhouse for wedding in Gurgaon - Beautiful venue for intimate weddings and receptions' },
               { icon: '🎊', title: 'Weekend Getaways', desc: 'Farmhouse near Delhi for weekend stay - Perfect escape from city life with all modern amenities' },

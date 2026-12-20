@@ -33,7 +33,7 @@ export default function AmenitiesPage() {
           margin: '0 auto',
           opacity: 0.95
         }}>
-          Discover premium amenities at our luxury farm in Gurgaon – perfect for farm stay, farm rental, and farm vacation experiences
+          Discover premium amenities at our private farmhouse in Gurgaon – perfect for farm stay, farm rental, and farm vacation experiences
         </p>
       </section>
 
@@ -63,7 +63,7 @@ export default function AmenitiesPage() {
             {
               icon: '❄️',
               title: 'Air-Conditioned Rooms',
-              description: 'Modern, fully air-conditioned bedrooms with premium furnishings for a comfortable and luxurious stay.'
+              description: 'Modern, fully air-conditioned bedrooms with premium furnishings for a comfortable and private stay.'
             },
             {
               icon: '🍖',
@@ -230,7 +230,7 @@ export default function AmenitiesPage() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
           gap: '2rem'
         }}>
-          {/* Luxury & Comfort */}
+          {/* Privacy & Comfort */}
           <div style={{
             background: 'white',
             padding: '2rem',
@@ -243,7 +243,7 @@ export default function AmenitiesPage() {
               marginBottom: '1.5rem',
               color: 'var(--color-sage)'
             }}>
-              ✨ Luxury & Comfort
+              ✨ Privacy & Comfort
             </h3>
             <ul style={{
               listStyle: 'none',
@@ -376,7 +376,7 @@ export default function AmenitiesPage() {
           fontWeight: '700',
           marginBottom: '1.5rem'
         }}>
-          Experience Luxury at Our Farm in Gurgaon - My Farm Stay
+          Experience Our Private Farmhouse in Gurgaon - My Farm Stay
         </h2>
         <p style={{
           fontSize: 'clamp(1rem, 2vw, 1.3rem)',
